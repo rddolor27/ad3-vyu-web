@@ -1,0 +1,53 @@
+---
+// The app's own 16px stroke icons (src/components/Icon.tsx in the app repo), so site and app share one set.
+const GLYPHS = {
+	back: '<path d="M11 3.5v9L4.5 8z"/>',
+	home: '<circle cx="8" cy="8" r="4.5"/>',
+	recents: '<rect x="3.5" y="3.5" width="9" height="9" rx="2"/>',
+	power: '<path d="M8 2.5V8"/><path d="M4.46 5.46A5 5 0 1 0 11.54 5.46"/>',
+	rotationLock:
+		'<rect x="2.5" y="2.5" width="6.5" height="11" rx="1.3"/><rect x="10" y="9" width="4" height="3.6" rx="0.7"/><path d="M10.9 9V7.9a1.1 1.1 0 0 1 2.2 0V9"/>',
+	camera: '<path d="M2.5 5.5a1 1 0 0 1 1-1h1.8l1-1.5h3.4l1 1.5h1.8a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><circle cx="8" cy="8.5" r="2.2"/>',
+	devices:
+		'<rect x="2.5" y="2.5" width="11" height="4.2" rx="1"/><rect x="2.5" y="8.6" width="4.9" height="4.9" rx="1"/><rect x="8.6" y="8.6" width="4.9" height="4.9" rx="1"/>',
+	phone: '<rect x="4.5" y="2" width="7" height="12" rx="1.6"/><path d="M7 11.6h2"/>',
+	wifi: '<path d="M1.6 6.6a9 9 0 0 1 12.8 0"/><path d="M3.8 8.8a6 6 0 0 1 8.4 0"/><path d="M5.9 10.9a3 3 0 0 1 4.2 0"/><circle cx="8" cy="13" r="0.9" fill="currentColor" stroke="none"/>',
+	folder: '<path d="M2.5 4.5a1 1 0 0 1 1-1h2.8l1.4 1.5h4.8a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/>',
+	upload: '<path d="M8 10.5V2.8M5 5.5l3-3 3 3"/><path d="M3 10.5V12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1.5"/>',
+	download:
+		'<path d="M8 2.5v7.7M5 7.5l3 3 3-3"/><path d="M3 10.5V12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1.5"/>',
+	copy: '<rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.2"/><path d="M10.5 5.5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h1.5"/>',
+	terminal:
+		'<rect x="2" y="3" width="12" height="10" rx="1.6"/><path d="M4.8 6.3 6.8 8l-2 1.7M8.5 10h2.7"/>',
+	play: '<path d="M5 3.5v9l7-4.5z"/>',
+	open: '<path d="M9.5 2.5h4v4M13.5 2.5 8 8"/><path d="M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/>',
+	keyboard:
+		'<rect x="1.5" y="4" width="13" height="8" rx="1.5"/><path d="M4 6.5h.01M6.5 6.5h.01M9 6.5h.01M11.5 6.5h.01M5 9.5h6"/>',
+	arrow: '<path d="M3 8h10M9 4l4 4-4 4"/>',
+} as const
+
+export type IconName = keyof typeof GLYPHS
+
+interface Props {
+	name: IconName
+	size?: number
+	class?: string
+}
+
+const { name, size = 16, class: className } = Astro.props
+---
+
+<svg
+	class:list={['icon', className]}
+	width={size}
+	height={size}
+	viewBox='0 0 16 16'
+	fill='none'
+	stroke='currentColor'
+	stroke-width='1.5'
+	stroke-linecap='round'
+	stroke-linejoin='round'
+	aria-hidden='true'
+	focusable='false'
+	set:html={GLYPHS[name]}
+/>

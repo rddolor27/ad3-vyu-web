@@ -1,0 +1,19 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro'
+
+import { REPO_URL, withBase } from '../../site'
+
+const id = Astro.locals.starlightRoute.id
+const markdown = id === '404' ? null : withBase(`${id}.md`)
+---
+
+<Default />
+<nav class='ad3-docs-footer' aria-label='More from ad3.vyu'>
+	<a href={withBase('')}>ad3.vyu home</a>
+	<a href={withBase('download/')}>Download</a>
+	<a href={REPO_URL}>GitHub</a>
+	{markdown && <a href={markdown}>This page as Markdown</a>}
+	<a href={withBase('llms.txt')}>llms.txt</a>
+	<a href={withBase('license/')}>License</a>
+	<a href={withBase('privacy/')}>Privacy</a>
+</nav>

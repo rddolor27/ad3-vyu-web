@@ -1,0 +1,120 @@
+/* Starlight themed with the ad3.vyu palette. Unlayered, so it wins over Starlight's layered defaults. */
+:root {
+	--sl-font: var(--ad3-font-body);
+	--sl-font-mono: var(--ad3-font-mono);
+
+	--sl-color-accent-low: #14284d;
+	--sl-color-accent: #4c8dff;
+	--sl-color-accent-high: #b8d0ff;
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #e6e8eb;
+	--sl-color-gray-2: #c4c9d0;
+	--sl-color-gray-3: #9097a1;
+	--sl-color-gray-4: #5d646e;
+	--sl-color-gray-5: #2a2e35;
+	--sl-color-gray-6: #191c21;
+	--sl-color-black: #111317;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #dbe7ff;
+	--sl-color-accent: #2563d9;
+	--sl-color-accent-high: #173e8a;
+	--sl-color-white: #111317;
+	--sl-color-gray-1: #191c21;
+	--sl-color-gray-2: #2d323a;
+	--sl-color-gray-3: #535a64;
+	--sl-color-gray-4: #868d97;
+	--sl-color-gray-5: #c9ced5;
+	--sl-color-gray-6: #eceef1;
+	--sl-color-gray-7: #f5f6f8;
+	--sl-color-black: #ffffff;
+}
+
+h1#_top,
+.sl-markdown-content :is(h1, h2, h3, h4) {
+	font-family: var(--ad3-font-display);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+h1#_top {
+	letter-spacing: -0.02em;
+}
+
+.sl-markdown-content :is(h2, h3) {
+	margin-top: 2.25rem;
+}
+
+.sl-markdown-content code:not(pre code) {
+	font-size: 0.9em;
+	padding: 0.1em 0.35em;
+	border-radius: 5px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+.sl-markdown-content code.path span {
+	white-space: nowrap;
+}
+
+.sl-markdown-content kbd {
+	font-family: var(--ad3-font-body);
+	font-size: 0.85em;
+	padding: 0.1em 0.45em;
+	border: 1px solid var(--sl-color-gray-5);
+	border-bottom-width: 2px;
+	border-radius: 5px;
+	background: var(--sl-color-gray-6);
+	white-space: nowrap;
+}
+
+::selection {
+	background: rgb(76 141 255 / 0.35);
+	color: var(--sl-color-white);
+}
+
+html {
+	scrollbar-color: var(--sl-color-gray-5) transparent;
+}
+
+.ad3-header-links {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	margin-inline-end: 0.75rem;
+	font-size: var(--sl-text-sm);
+}
+
+.ad3-header-links a {
+	color: var(--sl-color-gray-2);
+	text-decoration: none;
+}
+
+.ad3-header-links a:hover {
+	color: var(--sl-color-white);
+}
+
+.ad3-header-links a[aria-current='page'] {
+	color: var(--sl-color-text-accent);
+}
+
+.ad3-docs-footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1.1rem;
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--sl-color-hairline);
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+}
+
+.ad3-docs-footer a {
+	color: var(--sl-color-gray-3);
+	text-underline-offset: 0.2em;
+}
+
+.ad3-docs-footer a:hover {
+	color: var(--sl-color-white);
+}

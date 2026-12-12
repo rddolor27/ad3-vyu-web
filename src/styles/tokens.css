@@ -1,0 +1,30 @@
+/* ad3.vyu brand tokens: the app's own palette (src/styles.css in the app repo). */
+:root {
+	--ad3-bg: #111317;
+	--ad3-panel: #191c21;
+	--ad3-raised: #20242a;
+	--ad3-border: #2a2e35;
+	--ad3-border-strong: #3a3f48;
+	--ad3-text: #e6e8eb;
+	--ad3-muted: #9097a1;
+	--ad3-ink: #f2f4f7;
+	--ad3-ok: #3fb950;
+	--ad3-wait: #d29922;
+	--ad3-bad: #f85149;
+	--ad3-idle: #6e7681;
+	--ad3-accent: #4c8dff;
+	--ad3-accent-strong: #2f74f0;
+	--ad3-accent-soft: #9cc0ff;
+
+	--ad3-font-display:
+		'Quicksand Variable', 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+	--ad3-font-body:
+		'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont,
+		Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+	--ad3-font-mono:
+		'Cascadia Code', 'Cascadia Mono', Consolas, ui-monospace,
+		SFMono-Regular, Menlo, 'Liberation Mono', monospace;
+
+	--ad3-radius: 10px;
+	--ad3-radius-lg: 16px;
+}

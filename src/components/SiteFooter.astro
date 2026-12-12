@@ -1,0 +1,76 @@
+---
+import { NOTICES_URL, RELEASES_URL, REPO_URL, withBase } from '../site'
+import Lockup from './Lockup.astro'
+---
+
+<footer class='site-footer'>
+	<div class='wrap footer-grid'>
+		<div class='footer-brand'>
+			<Lockup />
+			<p>
+				An Android device viewer and test runner for Windows. Free and
+				open source under the Apache License 2.0.
+			</p>
+		</div>
+		<nav aria-labelledby='footer-product'>
+			<h2 id='footer-product'>Product</h2>
+			<ul>
+				<li>
+					<a href={withBase('download/')}>Download</a>
+				</li>
+				<li>
+					<a href={withBase('docs/')}>Documentation</a>
+				</li>
+				<li>
+					<a href={withBase('faq/')}>FAQ</a>
+				</li>
+				<li>
+					<a href={RELEASES_URL}>Releases</a>
+				</li>
+			</ul>
+		</nav>
+		<nav aria-labelledby='footer-agents'>
+			<h2 id='footer-agents'>For agents</h2>
+			<ul>
+				<li>
+					<a href={withBase('agents/')}>Agent guide</a>
+				</li>
+				<li>
+					<a href={withBase('llms.txt')}>llms.txt</a>
+				</li>
+				<li>
+					<a href={withBase('llms-full.txt')}>llms-full.txt</a>
+				</li>
+				<li>
+					<a href={withBase('download.json')}>download.json</a>
+				</li>
+			</ul>
+		</nav>
+		<nav aria-labelledby='footer-project'>
+			<h2 id='footer-project'>Project</h2>
+			<ul>
+				<li>
+					<a href={REPO_URL}>Source on GitHub</a>
+				</li>
+				<li>
+					<a href={withBase('license/')}>License</a>
+				</li>
+				<li>
+					<a href={NOTICES_URL}>Third-party notices</a>
+				</li>
+				<li>
+					<a href={withBase('privacy/')}>Privacy</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+	<div class='wrap footer-base'>
+		<p>
+			Android is a trademark of Google LLC. Windows is a trademark of the
+			Microsoft group of companies. ad3.vyu is not affiliated with either.
+		</p>
+		<p>
+			<a href={withBase('sitemap-index.xml')}>Sitemap</a>
+		</p>
+	</div>
+</footer>

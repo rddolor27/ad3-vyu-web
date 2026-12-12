@@ -1,0 +1,31 @@
+export const SITE_NAME = 'ad3.vyu'
+
+export const PRODUCT_PHRASE =
+	'an Android device viewer and test runner for Windows'
+
+export const DESCRIPTION =
+	'ad3.vyu is a free, open-source Windows app for testing Android devices over USB: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.'
+
+export const REPO_URL = 'https://github.com/rddolor27/ad3-vyu'
+export const RELEASES_URL = `${REPO_URL}/releases`
+export const LATEST_RELEASE_URL = `${REPO_URL}/releases/latest`
+export const NOTICES_URL = `${REPO_URL}/blob/main/THIRD-PARTY-NOTICES.txt`
+export const LICENSE_URL = 'https://www.apache.org/licenses/LICENSE-2.0'
+
+export const AUTHOR = {
+	name: 'rddolor27',
+	url: 'https://github.com/rddolor27',
+}
+
+export const OPERATING_SYSTEMS = 'Windows 10, Windows 11'
+
+/** Resolves a site path against the configured base, e.g. `docs/` → `/ad3-vyu-web/docs/`. */
+export const withBase = (path: string): string => {
+	const base = import.meta.env.BASE_URL.replace(/\/+$/, '')
+	const clean = path.replace(/^\/+/, '')
+	return `${base}/${clean}`
+}
+
+/** The absolute URL of a site path, for canonical links, Open Graph and JSON-LD. */
+export const absoluteUrl = (path: string, site: URL | undefined): string =>
+	new URL(withBase(path), site ?? 'https://rddolor27.github.io').href

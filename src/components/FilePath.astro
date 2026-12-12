@@ -1,0 +1,21 @@
+---
+interface Props {
+	value: string
+}
+
+const escapeHtml = (text: string): string =>
+	text
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+
+const { value } = Astro.props
+// value separates folders with "/": Astro reads \b, \n, \r and \t in quoted attributes as escapes.
+// The path wraps only after a backslash, never at the hyphen in "ad3-vyu".
+const html = value
+	.split('/')
+	.map((segment) => (segment ? `<span>${escapeHtml(segment)}</span>` : ''))
+	.join('\\<wbr>')
+---
+
+<code class='path' set:html={html} />

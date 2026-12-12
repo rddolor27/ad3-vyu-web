@@ -1,0 +1,25 @@
+---
+import Default from '@astrojs/starlight/components/SocialIcons.astro'
+
+import { withBase } from '../../site'
+
+const id = Astro.locals.starlightRoute.id
+const links = [
+	{ href: withBase('docs/'), label: 'Docs', current: id.startsWith('docs') },
+	{ href: withBase('download/'), label: 'Download', current: false },
+	{
+		href: withBase('agents/'),
+		label: 'For agents',
+		current: id === 'agents',
+	},
+]
+---
+
+<nav class='ad3-header-links' aria-label='Site'>
+	{links.map((link) => (
+		<a href={link.href} aria-current={link.current ? 'page' : undefined}>
+			{link.label}
+		</a>
+	))}
+</nav>
+<Default />

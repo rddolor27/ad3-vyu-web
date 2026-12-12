@@ -1,0 +1,49 @@
+---
+interface Props {
+	class?: string
+}
+
+const { class: className } = Astro.props
+
+const SQUARES = [
+	{ x: 163, y: 163, row: 0, fill: '#f85149' },
+	{ x: 307, y: 163, row: 0, fill: '#f85149' },
+	{ x: 187, y: 211, row: 1, fill: '#d29922' },
+	{ x: 283, y: 211, row: 1, fill: '#d29922' },
+	{ x: 211, y: 259, row: 2, fill: '#3fb950' },
+	{ x: 259, y: 259, row: 2, fill: '#3fb950' },
+	{ x: 235, y: 307, row: 3, fill: '#4c8dff' },
+]
+---
+
+<svg
+	class:list={['brand-mark', className]}
+	viewBox='88 88 336 336'
+	aria-hidden='true'
+	focusable='false'
+>
+	<rect
+		class='mark-frame'
+		x='104'
+		y='104'
+		width='304'
+		height='304'
+		rx='56'
+		fill='none'
+		stroke='#f2f4f7'
+		stroke-width='26'
+	></rect>
+	<rect x='230' y='132' width='52' height='12' rx='6' fill='#f2f4f7'></rect>
+	{SQUARES.map((square) => (
+		<rect
+			class='mark-square'
+			style={`--row: ${square.row}; --lit: ${square.fill}`}
+			x={square.x}
+			y={square.y}
+			width='42'
+			height='42'
+			rx='9'
+			fill={square.fill}
+		/>
+	))}
+</svg>
