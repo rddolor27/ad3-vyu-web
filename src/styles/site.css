@@ -35,24 +35,47 @@ img {
 	height: auto;
 }
 
+/* Each section takes one colour of the logo; links, actions and focus stay neutral. */
+:root {
+	--hue: var(--ad3-ink);
+}
+
+[data-hue='red'] {
+	--hue: var(--ad3-red);
+}
+
+[data-hue='amber'] {
+	--hue: var(--ad3-amber);
+}
+
+[data-hue='green'] {
+	--hue: var(--ad3-green);
+}
+
+[data-hue='blue'] {
+	--hue: var(--ad3-blue);
+}
+
 a {
-	color: var(--ad3-accent-soft);
+	color: var(--ad3-ink);
+	text-decoration-color: var(--ad3-muted);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.22em;
 }
 
 a:hover {
-	color: var(--ad3-ink);
+	color: #ffffff;
+	text-decoration-color: currentColor;
 }
 
 :focus-visible {
-	outline: 2px solid var(--ad3-accent);
+	outline: 2px solid var(--ad3-ink);
 	outline-offset: 3px;
 	border-radius: 4px;
 }
 
 ::selection {
-	background: rgb(76 141 255 / 0.35);
+	background: color-mix(in srgb, var(--ad3-amber) 40%, transparent);
 	color: var(--ad3-ink);
 }
 
@@ -134,8 +157,8 @@ kbd {
 	z-index: 100;
 	padding: 0.6rem 1rem;
 	border-radius: var(--ad3-radius);
-	background: var(--ad3-accent);
-	color: #0a0f1a;
+	background: var(--ad3-ink);
+	color: var(--ad3-bg);
 	font-weight: 600;
 	text-decoration: none;
 	transform: translateY(-200%);
@@ -198,7 +221,7 @@ kbd {
 
 .site-nav a[aria-current='page'] {
 	text-decoration: underline;
-	text-decoration-color: var(--ad3-accent);
+	text-decoration-color: currentColor;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.5em;
 }
@@ -255,22 +278,32 @@ kbd {
 }
 
 .button.primary {
-	border-color: var(--ad3-accent);
-	background: var(--ad3-accent);
-	color: #0a0f1a;
+	border-color: var(--ad3-ink);
+	background: var(--ad3-ink);
+	color: var(--ad3-bg);
 }
 
 .button.primary:hover {
-	border-color: #6ea3ff;
-	background: #6ea3ff;
-	color: #0a0f1a;
+	border-color: #ffffff;
+	background: #ffffff;
+	color: var(--ad3-bg);
 }
 
 .button .icon {
 	flex: none;
 }
 
-/* The wordmark's square dot, as the full stop of a heading */
+@media (prefers-reduced-motion: no-preference) {
+	.button.primary .icon {
+		transition: transform 160ms ease-out;
+	}
+
+	.button.primary:hover .icon {
+		transform: translateY(2px);
+	}
+}
+
+/* The wordmark's square dot, as the full stop of a heading, in its section's colour */
 
 .dot {
 	display: inline-block;
@@ -278,7 +311,7 @@ kbd {
 	height: 0.2em;
 	margin-inline-start: 0.06em;
 	border-radius: 26%;
-	background: var(--ad3-accent);
+	background: var(--hue);
 	vertical-align: baseline;
 }
 
@@ -303,7 +336,7 @@ kbd {
 		background: var(--ad3-ok);
 	}
 	100% {
-		background: var(--ad3-accent);
+		background: var(--ad3-blue);
 	}
 }
 
@@ -646,7 +679,7 @@ kbd {
 	width: 0.5em;
 	height: 0.5em;
 	border-radius: 26%;
-	background: var(--ad3-accent);
+	background: var(--hue);
 }
 
 .ticks strong {
@@ -676,7 +709,7 @@ kbd {
 
 .features .icon {
 	margin-top: 0.22rem;
-	color: var(--ad3-accent);
+	color: var(--hue);
 	width: 20px;
 	height: 20px;
 }
@@ -737,15 +770,7 @@ kbd {
 	width: 0.7rem;
 	height: 0.7rem;
 	border-radius: 26%;
-	background: var(--ad3-ok);
-}
-
-.chain-light.accent {
-	background: var(--ad3-accent);
-}
-
-.chain-light.wait {
-	background: var(--ad3-wait);
+	background: var(--hue);
 }
 
 .chain li p {
@@ -1042,9 +1067,9 @@ kbd {
 	place-items: center;
 	width: 1.85rem;
 	height: 1.85rem;
-	border: 1px solid var(--ad3-border-strong);
+	border: 1px solid color-mix(in srgb, var(--hue) 60%, transparent);
 	border-radius: 8px;
-	color: var(--ad3-ink);
+	color: var(--hue);
 	font: 700 0.9375rem/1 var(--ad3-font-display);
 	font-variant-numeric: tabular-nums;
 }

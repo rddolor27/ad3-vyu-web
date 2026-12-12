@@ -1,0 +1,18 @@
+---
+interface Props {
+	text: string
+}
+
+const { text } = Astro.props
+// The last word and the dot share a nowrap span, so the dot never starts a line on its own.
+const cut = text.lastIndexOf(' ') + 1
+const head = text.slice(0, cut)
+const last = text.slice(cut)
+---
+
+{head}
+<span class='nowrap'>
+	{last}
+	<span class='dot' aria-hidden='true'></span>
+</span>
+<span class='sr-only'>.</span>

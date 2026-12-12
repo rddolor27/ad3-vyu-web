@@ -8,13 +8,16 @@
 	--ad3-text: #e6e8eb;
 	--ad3-muted: #9097a1;
 	--ad3-ink: #f2f4f7;
-	--ad3-ok: #3fb950;
-	--ad3-wait: #d29922;
-	--ad3-bad: #f85149;
+
+	/* The logo's squares, top row to bottom. No one of them is the accent. */
+	--ad3-red: #f85149;
+	--ad3-amber: #d29922;
+	--ad3-green: #3fb950;
+	--ad3-blue: #4c8dff;
 	--ad3-idle: #6e7681;
-	--ad3-accent: #4c8dff;
-	--ad3-accent-strong: #2f74f0;
-	--ad3-accent-soft: #9cc0ff;
+	--ad3-ok: var(--ad3-green);
+	--ad3-wait: var(--ad3-amber);
+	--ad3-bad: var(--ad3-red);
 
 	--ad3-font-display:
 		'Quicksand Variable', 'Quicksand', 'Segoe UI', system-ui, sans-serif;

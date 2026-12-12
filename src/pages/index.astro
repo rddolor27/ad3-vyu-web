@@ -9,6 +9,7 @@ import detailWeb from '../assets/screens/detail-web.png'
 import device from '../assets/screens/device.png'
 import web from '../assets/screens/web.png'
 import BrandMark from '../components/BrandMark.astro'
+import DotTitle from '../components/DotTitle.astro'
 import FilePath from '../components/FilePath.astro'
 import Icon from '../components/Icon.astro'
 import { type TourShot, WindowTour } from '../components/WindowTour'
@@ -95,12 +96,10 @@ const jsonLd = [
 	jsonLd={jsonLd}
 	current='home'
 >
-	<section class='hero' aria-labelledby='hero-title'>
+	<section class='hero' data-hue='blue' aria-labelledby='hero-title'>
 		<div class='wrap hero-grid'>
 			<h1 id='hero-title' class='hero-title'>
-				Every Android screen, one window
-				<span class='dot' aria-hidden='true'></span>
-				<span class='sr-only'>.</span>
+				<DotTitle text='Every Android screen, one window' />
 			</h1>
 			<div class='hero-side'>
 				<p class='lede'>
@@ -138,11 +137,13 @@ const jsonLd = [
 		</div>
 	</section>
 
-	<section class='band' aria-labelledby='drive'>
+	<section class='band' data-hue='red' aria-labelledby='drive'>
 		<div class='wrap pillar'>
 			<div class='pillar-copy'>
 				<div>
-					<h2 id='drive'>Drive each device from your desk</h2>
+					<h2 id='drive'>
+						<DotTitle text='Drive each device from your desk' />
+					</h2>
 					<p>
 						The mirror is live and clickable: tap, type and scroll
 						as you would on the device. Back, Home, Recent apps,
@@ -188,7 +189,7 @@ const jsonLd = [
 		</div>
 	</section>
 
-	<section class='band' aria-labelledby='debug'>
+	<section class='band' data-hue='amber' aria-labelledby='debug'>
 		<div class='wrap pillar'>
 			<figure class='shot shot-strip'>
 				<Image
@@ -202,7 +203,9 @@ const jsonLd = [
 			</figure>
 			<div class='pillar-copy'>
 				<div>
-					<h2 id='debug'>Read the log without Android Studio</h2>
+					<h2 id='debug'>
+						<DotTitle text='Read the log without Android Studio' />
+					</h2>
 					<p>
 						Logcat streams into each device's tab, filtered by
 						level, tag, text or regex, or by the app you pick. Pause
@@ -235,11 +238,11 @@ const jsonLd = [
 		</div>
 	</section>
 
-	<section class='band' aria-labelledby='test'>
+	<section class='band' data-hue='green' aria-labelledby='test'>
 		<div class='wrap pillar-side'>
 			<div class='pillar-text'>
 				<h2 id='test'>
-					Run the same tests on every device and browser
+					<DotTitle text='Run the same tests on every device and browser' />
 				</h2>
 				<p>
 					Point a device's Tests panel at a folder of Maestro flows
@@ -283,10 +286,12 @@ const jsonLd = [
 		</div>
 	</section>
 
-	<section class='band' aria-labelledby='more'>
+	<section class='band' data-hue='blue' aria-labelledby='more'>
 		<div class='wrap'>
 			<div class='band-head'>
-				<h2 id='more'>Also in the window</h2>
+				<h2 id='more'>
+					<DotTitle text='Also in the window' />
+				</h2>
 				<p>
 					The rest of what you would open Android Studio, a terminal
 					and a file manager for.
@@ -369,7 +374,8 @@ const jsonLd = [
 				<li>
 					<div class='chain-node'>
 						<span
-							class='chain-light accent'
+							class='chain-light'
+							data-hue='blue'
 							aria-hidden='true'
 						></span>
 						<h3>ad3.vyu</h3>
@@ -383,7 +389,8 @@ const jsonLd = [
 				<li>
 					<div class='chain-node'>
 						<span
-							class='chain-light wait'
+							class='chain-light'
+							data-hue='amber'
 							aria-hidden='true'
 						></span>
 						<h3>adb server</h3>
@@ -397,7 +404,11 @@ const jsonLd = [
 				</li>
 				<li>
 					<div class='chain-node'>
-						<span class='chain-light' aria-hidden='true'></span>
+						<span
+							class='chain-light'
+							data-hue='green'
+							aria-hidden='true'
+						></span>
 						<h3>Your device</h3>
 					</div>
 					<p>
@@ -490,14 +501,12 @@ const jsonLd = [
 		</div>
 	</section>
 
-	<section class='closing' aria-labelledby='closing-title'>
+	<section class='closing' data-hue='blue' aria-labelledby='closing-title'>
 		<div class='wrap closing-grid'>
 			<BrandMark class='closing-mark' />
 			<div>
 				<h2 id='closing-title'>
-					Every device you plug in gets its own tab
-					<span class='dot' aria-hidden='true'></span>
-					<span class='sr-only'>.</span>
+					<DotTitle text='Every device you plug in gets its own tab' />
 				</h2>
 				<div class='actions'>
 					<a class='button primary' href={downloadHref}>
