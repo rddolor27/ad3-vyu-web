@@ -50,7 +50,7 @@ Without a published release, the download page says so and links to GitHub Relea
 `.github/workflows/deploy.yml` builds and deploys on every push to `main`, once a day so the download page picks up a new app release, and on demand. The workflow takes `SITE_URL` and `BASE_PATH` from the Pages settings, so a custom domain needs no code change.
 
 1. Push this folder to a GitHub repository. Pages needs a public repository, or GitHub Pro or higher for a private one.
-2. In **Settings › Pages**, set **Source** to **GitHub Actions**.
+2. In **Settings › Pages**, set **Source** to **GitHub Actions**, not **Deploy from a branch**: that one runs Jekyll on the raw sources, which fails on the `.astro` files.
 3. Optional, for search consoles: in **Settings › Secrets and variables › Actions › Variables**, add `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`.
 
 ### Custom domain
