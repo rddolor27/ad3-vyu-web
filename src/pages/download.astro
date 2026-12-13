@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets'
 import board from '../assets/screens/board.png'
 import FilePath from '../components/FilePath.astro'
 import Icon from '../components/Icon.astro'
+import Strip from '../components/Strip.astro'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import { formatDate, formatSize, getLatestRelease } from '../lib/release'
 import { breadcrumbSchema, softwareSchema } from '../lib/schema'
@@ -36,217 +37,250 @@ const jsonLd = [
 	jsonLd={jsonLd}
 	current='download'
 >
-	<div class='wrap page-head'>
-		<h1>Download ad3.vyu</h1>
-		<p class='lede'>
-			Free for Windows 10 and 11, <span class='nowrap'>64-bit</span>. Open
-			source under the Apache License 2.0.
-		</p>
-	</div>
+	<div class='module' data-hue='green'>
+		<div class='wrap frame'>
+			<Strip
+				index='00'
+				name='Download'
+				note={release ? `ad3.vyu ${release.version}` : 'ad3.vyu'}
+			/>
+			<div class='pad page-head'>
+				<h1>Download ad3.vyu</h1>
+				<p class='lede'>
+					Free for Windows 10 and 11,{' '}
+					<span class='nowrap'>64-bit</span>. Open source under the
+					Apache License 2.0.
+				</p>
+			</div>
 
-	<div class='wrap download'>
-		<section class='release' aria-labelledby='release-title'>
-			<h2 id='release-title' class='sr-only'>
-				Latest release
-			</h2>
-			{release && installer ? (
-				<>
-					<p class='release-status'>
-						Version {release.version}, released{' '}
-						{formatDate(release.publishedAt)}
-					</p>
-					<div class='actions'>
-						<a class='button primary' href={installer.url}>
-							<Icon name='download' size={18} />
-							Download the installer
-						</a>
-					</div>
-					<dl class='facts'>
-						<dt>File</dt>
-						<dd>
-							<FilePath value={installer.name} />
-						</dd>
-						<dt>Size</dt>
-						<dd>{formatSize(installer.size)}</dd>
-						{installer.sha256 && (
-							<>
-								<dt>SHA-256</dt>
+			<div class='download'>
+				<section class='release' aria-labelledby='release-title'>
+					<h2 id='release-title' class='sr-only'>
+						Latest release
+					</h2>
+					{release && installer ? (
+						<>
+							<p class='release-status'>
+								Version {release.version}, released{' '}
+								{formatDate(release.publishedAt)}
+							</p>
+							<div class='actions'>
+								<a class='button primary' href={installer.url}>
+									<Icon name='download' size={18} />
+									Download the installer
+								</a>
+							</div>
+							<dl class='facts'>
+								<dt>File</dt>
 								<dd>
-									<code class='hash'>{installer.sha256}</code>
+									<FilePath value={installer.name} />
 								</dd>
-							</>
-						)}
-						<dt>Release notes</dt>
-						<dd>
-							<a href={release.notesUrl}>
-								{release.tag} on GitHub
-							</a>
-						</dd>
-					</dl>
-				</>
-			) : release ? (
-				<>
-					<p class='release-status pending'>
-						Version {release.version} has no Windows installer
-						attached
-					</p>
-					<p>
-						The release notes on GitHub list what it includes.
-						Installers are attached to each release as{' '}
-						<FilePath value='ad3.vyu_<version>_x64-setup.exe' />.
-					</p>
-					<div class='actions'>
-						<a class='button' href={release.notesUrl}>
-							<Icon name='open' size={18} />
-							{release.tag} on GitHub
-						</a>
-					</div>
-				</>
-			) : (
-				<>
-					<p class='release-status pending'>
-						No installer has been published yet
-					</p>
-					<p>
-						Installers are published on the GitHub Releases page as{' '}
-						<FilePath value='ad3.vyu_<version>_x64-setup.exe' />.
-						Until the first one is out, you can build ad3.vyu from
-						source.
-					</p>
-					<div class='actions'>
-						<a class='button' href={RELEASES_URL}>
-							<Icon name='open' size={18} />
-							Releases on GitHub
-						</a>
-						<a
-							class='button'
-							href={`${REPO_URL}#build-from-source`}
-						>
-							Build from source
-						</a>
-					</div>
-				</>
-			)}
-		</section>
+								<dt>Size</dt>
+								<dd>{formatSize(installer.size)}</dd>
+								{installer.sha256 && (
+									<>
+										<dt>SHA-256</dt>
+										<dd>
+											<code class='hash'>
+												{installer.sha256}
+											</code>
+										</dd>
+									</>
+								)}
+								<dt>Release notes</dt>
+								<dd>
+									<a href={release.notesUrl}>
+										{release.tag} on GitHub
+									</a>
+								</dd>
+							</dl>
+						</>
+					) : release ? (
+						<>
+							<p class='release-status pending'>
+								Version {release.version} has no Windows
+								installer attached
+							</p>
+							<p>
+								The release notes on GitHub list what it
+								includes. Installers are attached to each
+								release as{' '}
+								<FilePath value='ad3.vyu_<version>_x64-setup.exe' />
+								.
+							</p>
+							<div class='actions'>
+								<a class='button' href={release.notesUrl}>
+									<Icon name='open' size={18} />
+									{release.tag} on GitHub
+								</a>
+							</div>
+						</>
+					) : (
+						<>
+							<p class='release-status pending'>
+								No installer has been published yet
+							</p>
+							<p>
+								Installers are published on the GitHub Releases
+								page as{' '}
+								<FilePath value='ad3.vyu_<version>_x64-setup.exe' />
+								. Until the first one is out, you can build
+								ad3.vyu from source.
+							</p>
+							<div class='actions'>
+								<a class='button' href={RELEASES_URL}>
+									<Icon name='open' size={18} />
+									Releases on GitHub
+								</a>
+								<a
+									class='button'
+									href={`${REPO_URL}#build-from-source`}
+								>
+									Build from source
+								</a>
+							</div>
+						</>
+					)}
+				</section>
 
-		<section aria-labelledby='install-title'>
-			<h2 id='install-title' class='sr-only'>
-				Install
-			</h2>
-			<ol class='steps'>
-				<li data-hue='red'>
-					<h3>Install the Android SDK platform-tools</h3>
-					<p>
-						They come with Android Studio. ad3.vyu uses the SDK's
-						adb, found through <code>ANDROID_HOME</code>,{' '}
-						<code>ANDROID_SDK_ROOT</code> or{' '}
-						<FilePath value='%LOCALAPPDATA%/Android/Sdk' />, and
-						never ships its own.
-					</p>
-				</li>
-				<li data-hue='amber'>
-					<h3>Run the installer</h3>
-					<p>
-						It isn't code-signed yet, so Windows SmartScreen may ask
-						you to confirm: choose More info, then Run anyway. On
-						Windows 10 it adds the WebView2 Runtime if it's missing.
-					</p>
-				</li>
-				<li data-hue='green'>
-					<h3>Connect a device</h3>
-					<p>
-						Turn on USB debugging on the device, plug it in and
-						accept the debugging prompt. It opens as a tab.
-						Emulators start from the Emulators panel.
-					</p>
-				</li>
-			</ol>
-		</section>
+				<section aria-labelledby='install-title'>
+					<h2 id='install-title' class='sr-only'>
+						Install
+					</h2>
+					<ol class='steps'>
+						<li data-hue='red'>
+							<h3>Install the Android SDK platform-tools</h3>
+							<p>
+								They come with Android Studio. ad3.vyu uses the
+								SDK's adb, found through{' '}
+								<code>ANDROID_HOME</code>,{' '}
+								<code>ANDROID_SDK_ROOT</code> or{' '}
+								<FilePath value='%LOCALAPPDATA%/Android/Sdk' />,
+								and never ships its own.
+							</p>
+						</li>
+						<li data-hue='amber'>
+							<h3>Run the installer</h3>
+							<p>
+								It isn't code-signed yet, so Windows SmartScreen
+								may ask you to confirm: choose More info, then
+								Run anyway. On Windows 10 it adds the WebView2
+								Runtime if it's missing.
+							</p>
+						</li>
+						<li data-hue='green'>
+							<h3>Connect a device</h3>
+							<p>
+								Turn on USB debugging on the device, plug it in
+								and accept the debugging prompt. It opens as a
+								tab. Emulators start from the Emulators panel.
+							</p>
+						</li>
+					</ol>
+				</section>
+			</div>
+		</div>
 	</div>
 
-	<div class='wrap notes'>
-		<section aria-labelledby='verify'>
-			<h2 id='verify'>Check the download</h2>
-			<p>
-				Compare the installer's SHA-256 with the one{' '}
-				{installer?.sha256 ? 'above' : 'GitHub lists next to it'}. In
-				PowerShell, in your Downloads folder:
-			</p>
-			<pre><code>Get-FileHash .\ad3.vyu_*_x64-setup.exe -Algorithm SHA256</code></pre>
-		</section>
+	<div class='module' data-hue='blue'>
+		<div class='wrap frame ruled'>
+			<Strip
+				index='01'
+				name='Notes'
+				note='Checksums, tests, files, source'
+			/>
+			<div class='pad notes'>
+				<section aria-labelledby='verify'>
+					<h2 id='verify'>Check the download</h2>
+					<p>
+						Compare the installer's SHA-256 with the one{' '}
+						{installer?.sha256
+							? 'above'
+							: 'GitHub lists next to it'}
+						. In PowerShell, in your Downloads folder:
+					</p>
+					<pre><code>Get-FileHash .\ad3.vyu_*_x64-setup.exe -Algorithm SHA256</code></pre>
+				</section>
 
-		<section aria-labelledby='tests'>
-			<h2 id='tests'>For tests (optional)</h2>
-			<ul>
-				<li>
-					<strong>Maestro flows</strong> need the Maestro CLI and Java
-					17 or newer. ad3.vyu looks for <code>maestro.bat</code> on{' '}
-					<code>PATH</code> and in <FilePath value='.maestro/bin' />{' '}
-					in your user folder, and for Java in <code>JAVA_HOME</code>{' '}
-					or Android Studio's bundled runtime.
-				</li>
-				<li>
-					<strong>Web tests</strong> need Node.js and a Playwright
-					project with its packages installed and its browsers
-					downloaded (<code>npx playwright install</code>). ad3.vyu
-					runs the project's own copy of Playwright.
-				</li>
-			</ul>
-			<p>Install Maestro from Git Bash:</p>
-			<pre><code>curl -fsSL "https://get.maestro.mobile.dev" | bash</code></pre>
-		</section>
+				<section aria-labelledby='tests'>
+					<h2 id='tests'>For tests (optional)</h2>
+					<ul>
+						<li>
+							<strong>Maestro flows</strong> need the Maestro CLI
+							and Java 17 or newer. ad3.vyu looks for{' '}
+							<code>maestro.bat</code> on <code>PATH</code> and in{' '}
+							<FilePath value='.maestro/bin' /> in your user
+							folder, and for Java in <code>JAVA_HOME</code> or
+							Android Studio's bundled runtime.
+						</li>
+						<li>
+							<strong>Web tests</strong> need Node.js and a
+							Playwright project with its packages installed and
+							its browsers downloaded (
+							<code>npx playwright install</code>). ad3.vyu runs
+							the project's own copy of Playwright.
+						</li>
+					</ul>
+					<p>Install Maestro from Git Bash:</p>
+					<pre><code>curl -fsSL "https://get.maestro.mobile.dev" | bash</code></pre>
+				</section>
 
-		<section aria-labelledby='where'>
-			<h2 id='where'>Where it keeps things</h2>
-			<ul>
-				<li>
-					Settings: <FilePath value='%APPDATA%/ad3-vyu/config.json' />
-				</li>
-				<li>
-					Log:{' '}
-					<FilePath value='%LOCALAPPDATA%/io.github.rddolor27.ad3-vyu/logs/ad3-vyu.log' />
-				</li>
-				<li>
-					Screenshots and recordings:{' '}
-					<FilePath value='Downloads/ad3-vyu/<device>' />
-				</li>
-				<li>
-					Test runs: <FilePath value='Downloads/ad3-vyu/runs' />
-				</li>
-			</ul>
-			<p>
-				To uninstall, use Installed apps in Windows Settings (Apps &amp;
-				features on Windows 10). What ad3.vyu saved in{' '}
-				<FilePath value='Downloads/ad3-vyu' /> is left for you to keep
-				or delete.
-			</p>
-		</section>
+				<section aria-labelledby='where'>
+					<h2 id='where'>Where it keeps things</h2>
+					<ul>
+						<li>
+							Settings:{' '}
+							<FilePath value='%APPDATA%/ad3-vyu/config.json' />
+						</li>
+						<li>
+							Log:{' '}
+							<FilePath value='%LOCALAPPDATA%/io.github.rddolor27.ad3-vyu/logs/ad3-vyu.log' />
+						</li>
+						<li>
+							Screenshots and recordings:{' '}
+							<FilePath value='Downloads/ad3-vyu/<device>' />
+						</li>
+						<li>
+							Test runs:{' '}
+							<FilePath value='Downloads/ad3-vyu/runs' />
+						</li>
+					</ul>
+					<p>
+						To uninstall, use Installed apps in Windows Settings
+						(Apps &amp; features on Windows 10). What ad3.vyu saved
+						in <FilePath value='Downloads/ad3-vyu' /> is left for
+						you to keep or delete.
+					</p>
+				</section>
 
-		<section aria-labelledby='source'>
-			<h2 id='source'>Build from source</h2>
-			<p>
-				You need Visual Studio Build Tools 2022 (Desktop development
-				with C++), Rust with the MSVC toolchain, Node.js 24, pnpm 10 and
-				the SDK platform-tools.
-			</p>
-			<pre><code>pnpm install
+				<section aria-labelledby='source'>
+					<h2 id='source'>Build from source</h2>
+					<p>
+						You need Visual Studio Build Tools 2022 (Desktop
+						development with C++), Rust with the MSVC toolchain,
+						Node.js 24, pnpm 10 and the SDK platform-tools.
+					</p>
+					<pre><code>pnpm install
 pnpm tauri build</code></pre>
-			<p>
-				The installer is written to{' '}
-				<FilePath value='src-tauri/target/release/bundle/nsis' />. The{' '}
-				<a href={REPO_URL}>README</a> has the details.
-			</p>
-		</section>
+					<p>
+						The installer is written to{' '}
+						<FilePath value='src-tauri/target/release/bundle/nsis' />
+						. The <a href={REPO_URL}>README</a> has the details.
+					</p>
+				</section>
 
-		<section aria-labelledby='machine'>
-			<h2 id='machine'>For scripts and agents</h2>
-			<p>
-				<a href={withBase('download.json')}>download.json</a> has the
-				latest version, the installer's address, size and{' '}
-				<span class='nowrap'>SHA-256</span>, and the requirements, as
-				JSON. <a href={withBase('agents/')}>The agents page</a> covers
-				the rest.
-			</p>
-		</section>
+				<section aria-labelledby='machine'>
+					<h2 id='machine'>For scripts and agents</h2>
+					<p>
+						<a href={withBase('download.json')}>download.json</a>{' '}
+						has the latest version, the installer's address, size
+						and <span class='nowrap'>SHA-256</span>, and the
+						requirements, as JSON.{' '}
+						<a href={withBase('agents/')}>The agents page</a> covers
+						the rest.
+					</p>
+				</section>
+			</div>
+		</div>
 	</div>
 </SiteLayout>

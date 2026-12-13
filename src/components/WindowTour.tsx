@@ -16,7 +16,6 @@ export interface TourShot {
 interface WindowTourProps {
 	shots: TourShot[]
 	sizes: string
-	note: string
 }
 
 const KEYS = new Set(['ArrowRight', 'ArrowLeft', 'Home', 'End'])
@@ -31,11 +30,7 @@ const SQUARES: ReadonlyArray<readonly [number, number, string]> = [
 	[235, 307, '#4c8dff'],
 ]
 
-export const WindowTour = ({
-	shots,
-	sizes,
-	note,
-}: WindowTourProps): JSX.Element => {
+export const WindowTour = ({ shots, sizes }: WindowTourProps): JSX.Element => {
 	const [active, setActive] = useState(0)
 	const baseId = useId()
 	const tabs = useRef<Array<HTMLButtonElement | null>>([])
@@ -62,6 +57,41 @@ export const WindowTour = ({
 
 	return (
 		<figure className='tour'>
+			<figcaption className='tour-legend'>
+				<div
+					className='tour-tabs'
+					role='tablist'
+					aria-label='Views of the ad3.vyu window'
+				>
+					{shots.map((shot, index) => (
+						<button
+							key={shot.id}
+							ref={(el): void => {
+								tabs.current[index] = el
+							}}
+							type='button'
+							role='tab'
+							id={`${baseId}-tab-${shot.id}`}
+							aria-selected={index === active}
+							aria-controls={`${baseId}-panel`}
+							tabIndex={index === active ? 0 : -1}
+							onClick={(): void => setActive(index)}
+							onKeyDown={(event): void => onKeyDown(event, index)}
+						>
+							{shot.label}
+						</button>
+					))}
+				</div>
+				<p
+					className='tour-text'
+					id={`${baseId}-panel`}
+					role='tabpanel'
+					aria-labelledby={`${baseId}-tab-${current?.id ?? ''}`}
+					aria-live='polite'
+				>
+					{current?.caption}
+				</p>
+			</figcaption>
 			<div className='tour-frame'>
 				<div className='tour-titlebar' aria-hidden='true'>
 					<svg viewBox='0 0 512 512' width='16' height='16'>
@@ -146,42 +176,6 @@ export const WindowTour = ({
 					))}
 				</div>
 			</div>
-			<figcaption className='tour-legend'>
-				<div
-					className='tour-tabs'
-					role='tablist'
-					aria-label='Views of the ad3.vyu window'
-				>
-					{shots.map((shot, index) => (
-						<button
-							key={shot.id}
-							ref={(el): void => {
-								tabs.current[index] = el
-							}}
-							type='button'
-							role='tab'
-							id={`${baseId}-tab-${shot.id}`}
-							aria-selected={index === active}
-							aria-controls={`${baseId}-panel`}
-							tabIndex={index === active ? 0 : -1}
-							onClick={(): void => setActive(index)}
-							onKeyDown={(event): void => onKeyDown(event, index)}
-						>
-							{shot.label}
-						</button>
-					))}
-				</div>
-				<p
-					className='tour-text'
-					id={`${baseId}-panel`}
-					role='tabpanel'
-					aria-labelledby={`${baseId}-tab-${current?.id ?? ''}`}
-					aria-live='polite'
-				>
-					{current?.caption}
-				</p>
-				<p className='tour-note'>{note}</p>
-			</figcaption>
 		</figure>
 	)
 }

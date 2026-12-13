@@ -1,9 +1,7 @@
 ---
-import '@fontsource-variable/quicksand/wght.css'
 import '../styles/tokens.css'
 import '../styles/site.css'
 
-import quicksandLatin from '@fontsource-variable/quicksand/files/quicksand-latin-wght-normal.woff2?url'
 import {
 	PUBLIC_BING_SITE_VERIFICATION,
 	PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -36,18 +34,11 @@ const data = [websiteSchema(absoluteUrl('', Astro.site)), ...jsonLd]
 		<title>{title}</title>
 		<meta name='description' content={description} />
 		<link rel='canonical' href={canonical} />
-		<meta name='color-scheme' content='dark' />
-		<meta name='theme-color' content='#111317' />
+		<meta name='color-scheme' content='light' />
+		<meta name='theme-color' content='#ebe9e4' />
 		<link rel='icon' href={withBase('favicon.svg')} type='image/svg+xml' />
 		<link rel='apple-touch-icon' href={withBase('apple-touch-icon.png')} />
 		<link rel='sitemap' href={withBase('sitemap-index.xml')} />
-		<link
-			rel='preload'
-			href={quicksandLatin}
-			as='font'
-			type='font/woff2'
-			crossorigin
-		/>
 		<meta property='og:type' content='website' />
 		<meta property='og:site_name' content={SITE_NAME} />
 		<meta property='og:locale' content='en' />

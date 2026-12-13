@@ -12,6 +12,7 @@ import BrandMark from '../components/BrandMark.astro'
 import DotTitle from '../components/DotTitle.astro'
 import FilePath from '../components/FilePath.astro'
 import Icon from '../components/Icon.astro'
+import Strip from '../components/Strip.astro'
 import { type TourShot, WindowTour } from '../components/WindowTour'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import { formatSize, getLatestRelease } from '../lib/release'
@@ -21,16 +22,18 @@ import { absoluteUrl, REPO_URL, withBase } from '../site'
 const release = await getLatestRelease()
 const installer = release?.installer ?? null
 const downloadHref = installer?.url ?? withBase('download/')
-const heroMeta = [
-	...(release ? [`Version ${release.version}`] : []),
-	...(installer ? [formatSize(installer.size)] : []),
-	'Free and open source',
-	'Apache-2.0',
-	'Windows 10 and 11',
+const spec = [
+	...(release ? [{ label: 'Version', value: release.version }] : []),
+	...(installer
+		? [{ label: 'Installer', value: formatSize(installer.size) }]
+		: []),
+	{ label: 'Runs on', value: 'Windows 10 and 11' },
+	{ label: 'License', value: 'Apache-2.0' },
+	{ label: 'Price', value: 'Free' },
 ]
 
-const TOUR_SIZES = '(min-width: 1320px) 1240px, calc(100vw - 40px)'
-const WIDE_SIZES = '(min-width: 1320px) 1240px, calc(100vw - 40px)'
+const TOUR_SIZES = '(min-width: 1320px) 1140px, calc(100vw - 80px)'
+const WIDE_SIZES = '(min-width: 1320px) 1140px, calc(100vw - 80px)'
 
 const tourShot = async (
 	src: ImageMetadata,
@@ -96,50 +99,72 @@ const jsonLd = [
 	jsonLd={jsonLd}
 	current='home'
 >
-	<section class='hero' data-hue='blue' aria-labelledby='hero-title'>
-		<div class='wrap hero-grid'>
-			<h1 id='hero-title' class='hero-title'>
-				<DotTitle text='Every Android screen, one window' />
-			</h1>
-			<div class='hero-side'>
-				<p class='lede'>
-					ad3.vyu gives every Android device you connect its own tab:
-					a live screen you can click, its customer display and its
-					logcat. Maestro flows and Playwright web tests run in the
-					same window.
-				</p>
-				<div class='actions'>
-					<a class='button primary' href={downloadHref}>
-						<Icon name='download' size={18} />
-						Download for Windows
-					</a>
-					<a class='button' href={withBase('docs/')}>
-						Read the docs
-					</a>
+	<section class='module hero' data-hue='blue' aria-labelledby='hero-title'>
+		<div class='wrap frame'>
+			<Strip
+				index='00'
+				name='ad3.vyu'
+				note='Android testing on Windows, over USB or Wi-Fi'
+			>
+				<span class='led' data-hue='red' style='--i: 0'></span>
+				<span class='led' data-hue='amber' style='--i: 1'></span>
+				<span class='led' data-hue='green' style='--i: 2'></span>
+				<span class='led' data-hue='blue' style='--i: 3'></span>
+			</Strip>
+			<div class='hero-grid pad'>
+				<h1
+					id='hero-title'
+					class='hero-title'
+					data-enter
+					style='--d: 0'
+				>
+					<DotTitle text='Every Android screen, one window' />
+				</h1>
+				<div class='hero-side' data-enter style='--d: 1'>
+					<p class='lede'>
+						ad3.vyu gives every Android device you connect its own
+						tab: a live screen you can click, its customer display
+						and its logcat. Maestro flows and Playwright web tests
+						run in the same window.
+					</p>
+					<div class='actions'>
+						<a class='button primary' href={downloadHref}>
+							<Icon name='download' size={18} />
+							Download for Windows
+						</a>
+						<a class='button' href={withBase('docs/')}>
+							Read the docs
+						</a>
+					</div>
 				</div>
-				<p class='hero-meta'>
-					{heroMeta.map((item, index) => (
-						<>
-							{index > 0 && ' · '}
-							<span class='nowrap'>{item}</span>
-						</>
-					))}
-				</p>
 			</div>
-		</div>
-		<div class='wrap tour-wrap'>
-			<WindowTour
-				client:visible
-				shots={shots}
-				sizes={TOUR_SIZES}
-				note='Screenshots of ad3.vyu 0.0.1 with two Android emulators and a small demo Playwright project.'
-			/>
+			<dl
+				class='spec'
+				data-odd={spec.length % 2 === 1 ? '' : undefined}
+				style={`--n: ${spec.length}; --d: 2`}
+				data-enter
+			>
+				{spec.map((item) => (
+					<div>
+						<dt>{item.label}</dt>
+						<dd>{item.value}</dd>
+					</div>
+				))}
+			</dl>
+			<div class='bench'>
+				<WindowTour client:visible shots={shots} sizes={TOUR_SIZES} />
+			</div>
 		</div>
 	</section>
 
-	<section class='band' data-hue='red' aria-labelledby='drive'>
-		<div class='wrap pillar'>
-			<div class='pillar-copy'>
+	<section class='module' data-hue='red' aria-labelledby='drive'>
+		<div class='wrap frame ruled'>
+			<Strip
+				index='01'
+				name='Mirror'
+				note='Live, clickable, with the customer screen'
+			/>
+			<div class='pad pillar-copy'>
 				<div>
 					<h2 id='drive'>
 						<DotTitle text='Drive each device from your desk' />
@@ -176,32 +201,29 @@ const jsonLd = [
 					</li>
 				</ul>
 			</div>
-			<figure class='shot'>
-				<Image
-					src={detailMirror}
-					widths={[800, 1240, 1860, 2480]}
-					sizes={WIDE_SIZES}
-					format='webp'
-					quality={88}
-					alt='A POS emulator tab in ad3.vyu: the device name and state, Stop emulator and Choose app, the toolbar with Back, Home, Recent apps, power, volume, rotation, screenshot and Record, and the live home screen below.'
-				/>
-			</figure>
+			<div class='bench'>
+				<figure class='shot'>
+					<Image
+						src={detailMirror}
+						widths={[800, 1240, 1860, 2480]}
+						sizes={WIDE_SIZES}
+						format='webp'
+						quality={88}
+						alt='A POS emulator tab in ad3.vyu: the device name and state, Stop emulator and Choose app, the toolbar with Back, Home, Recent apps, power, volume, rotation, screenshot and Record, and the live home screen below.'
+					/>
+				</figure>
+			</div>
 		</div>
 	</section>
 
-	<section class='band' data-hue='amber' aria-labelledby='debug'>
-		<div class='wrap pillar'>
-			<figure class='shot shot-strip'>
-				<Image
-					src={detailLogcat}
-					widths={[800, 1240, 1860, 2480]}
-					sizes='(min-width: 1320px) 1240px, (min-width: 761px) calc(100vw - 40px), 760px'
-					format='webp'
-					quality={88}
-					alt='The logcat panel in ad3.vyu: level, tag and search filters, the regex toggle, Only my app, Pause and Clear, above colour-coded log lines.'
-				/>
-			</figure>
-			<div class='pillar-copy'>
+	<section class='module' data-hue='amber' aria-labelledby='debug'>
+		<div class='wrap frame ruled'>
+			<Strip
+				index='02'
+				name='Logcat'
+				note='Logs, files, apps and terminals'
+			/>
+			<div class='pad pillar-copy'>
 				<div>
 					<h2 id='debug'>
 						<DotTitle text='Read the log without Android Studio' />
@@ -235,60 +257,87 @@ const jsonLd = [
 					</li>
 				</ul>
 			</div>
-		</div>
-	</section>
-
-	<section class='band' data-hue='green' aria-labelledby='test'>
-		<div class='wrap pillar-side'>
-			<div class='pillar-text'>
-				<h2 id='test'>
-					<DotTitle text='Run the same tests on every device and browser' />
-				</h2>
-				<p>
-					Point a device's Tests panel at a folder of Maestro flows
-					and run all of them or the ones you check, or run them on
-					several devices at once from All devices. The Web tab runs a
-					Playwright project in desktop browsers, one run per browser.
-				</p>
-				<ul class='ticks'>
-					<li>
-						<strong>Test data</strong> as <code>KEY=value</code>{' '}
-						lines, kept in memory only until ad3.vyu closes.
-					</li>
-					<li>
-						<strong>Your clicks are blocked</strong> while Maestro
-						drives a device; one click on the banner lets them
-						through.
-					</li>
-					<li>
-						<strong>Warnings before a run</strong> for flows that
-						press power keys, change device settings, mock the
-						location or clear another app's data.
-					</li>
-					<li>
-						<strong>
-							Playwright's report, UI mode and test recorder
-						</strong>{' '}
-						open from the Web tab.
-					</li>
-				</ul>
+			<div class='bench'>
+				<figure class='shot shot-strip'>
+					<Image
+						src={detailLogcat}
+						widths={[800, 1240, 1860, 2480]}
+						sizes='(min-width: 1320px) 1140px, (min-width: 761px) calc(100vw - 80px), 760px'
+						format='webp'
+						quality={88}
+						alt='The logcat panel in ad3.vyu: level, tag and search filters, the regex toggle, Only my app, Pause and Clear, above colour-coded log lines.'
+					/>
+				</figure>
 			</div>
-			<figure class='shot'>
-				<Image
-					src={detailWeb}
-					widths={[665, 1000, 1330]}
-					sizes='(min-width: 1320px) 650px, (min-width: 861px) 52vw, calc(100vw - 40px)'
-					format='webp'
-					quality={88}
-					alt='The Web tests tab: Chromium, Chrome and Edge checked, three spec files, a test filter and Run on 3 browsers, next to three passed runs with Report and Files buttons.'
-				/>
-			</figure>
 		</div>
 	</section>
 
-	<section class='band' data-hue='blue' aria-labelledby='more'>
-		<div class='wrap'>
-			<div class='band-head'>
+	<section class='module' data-hue='green' aria-labelledby='test'>
+		<div class='wrap frame ruled'>
+			<Strip
+				index='03'
+				name='Tests'
+				note='Maestro flows and Playwright runs'
+			/>
+			<div class='pillar-side'>
+				<div class='pad pillar-text'>
+					<h2 id='test'>
+						<DotTitle text='Run the same tests on every device and browser' />
+					</h2>
+					<p>
+						Point a device's Tests panel at a folder of Maestro
+						flows and run all of them or the ones you check, or run
+						them on several devices at once from All devices. The
+						Web tab runs a Playwright project in desktop browsers,
+						one run per browser.
+					</p>
+					<ul class='ticks'>
+						<li>
+							<strong>Test data</strong> as <code>KEY=value</code>{' '}
+							lines, kept in memory only until ad3.vyu closes.
+						</li>
+						<li>
+							<strong>Your clicks are blocked</strong> while
+							Maestro drives a device; one click on the banner
+							lets them through.
+						</li>
+						<li>
+							<strong>Warnings before a run</strong> for flows
+							that press power keys, change device settings, mock
+							the location or clear another app's data.
+						</li>
+						<li>
+							<strong>
+								Playwright's report, UI mode and test recorder
+							</strong>{' '}
+							open from the Web tab.
+						</li>
+					</ul>
+				</div>
+				<div class='bench'>
+					<figure class='shot'>
+						<Image
+							src={detailWeb}
+							widths={[665, 1000, 1330]}
+							sizes='(min-width: 1320px) 600px, (min-width: 861px) 48vw, calc(100vw - 80px)'
+							format='webp'
+							quality={88}
+							alt='The Web tests tab: Chromium, Chrome and Edge checked, three spec files, a test filter and Run on 3 browsers, next to three passed runs with Report and Files buttons.'
+						/>
+					</figure>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class='module' data-hue='blue' aria-labelledby='more'>
+		<div class='wrap frame ruled'>
+			<Strip
+				index='04'
+				name='Toolbox'
+				note='Emulators, Wi-Fi, shortcuts'
+			/>
+			<div class='pad band-head'>
 				<h2 id='more'>
 					<DotTitle text='Also in the window' />
 				</h2>
@@ -299,7 +348,10 @@ const jsonLd = [
 			</div>
 			<ul class='features'>
 				<li>
-					<Icon name='phone' />
+					<div class='feature-top'>
+						<span>04.1</span>
+						<Icon name='phone' />
+					</div>
 					<h3>Emulators, without their windows</h3>
 					<p>
 						Create phone, tablet and POS terminal emulators,
@@ -309,7 +361,10 @@ const jsonLd = [
 					</p>
 				</li>
 				<li>
-					<Icon name='download' />
+					<div class='feature-top'>
+						<span>04.2</span>
+						<Icon name='download' />
+					</div>
 					<h3>System images</h3>
 					<p>
 						Download, update and remove the Android system images
@@ -318,7 +373,10 @@ const jsonLd = [
 					</p>
 				</li>
 				<li>
-					<Icon name='wifi' />
+					<div class='feature-top'>
+						<span>04.3</span>
+						<Icon name='wifi' />
+					</div>
 					<h3>Wi-Fi</h3>
 					<p>
 						Pair with a code, connect by address, or switch a USB
@@ -327,7 +385,10 @@ const jsonLd = [
 					</p>
 				</li>
 				<li>
-					<Icon name='keyboard' />
+					<div class='feature-top'>
+						<span>04.4</span>
+						<Icon name='keyboard' />
+					</div>
 					<h3>Keyboard shortcuts</h3>
 					<p>
 						<kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>Ctrl</kbd>+
@@ -338,7 +399,10 @@ const jsonLd = [
 					</p>
 				</li>
 				<li>
-					<Icon name='folder' />
+					<div class='feature-top'>
+						<span>04.5</span>
+						<Icon name='folder' />
+					</div>
 					<h3>Everything lands in Downloads</h3>
 					<p>
 						Screenshots, recordings and test runs are saved under{' '}
@@ -347,7 +411,10 @@ const jsonLd = [
 					</p>
 				</li>
 				<li>
-					<Icon name='power' />
+					<div class='feature-top'>
+						<span>04.6</span>
+						<Icon name='power' />
+					</div>
 					<h3>Careful with POS hardware</h3>
 					<p>
 						It never sends the wake key that puts some POS terminals
@@ -360,9 +427,10 @@ const jsonLd = [
 		</div>
 	</section>
 
-	<section class='band' aria-labelledby='how'>
-		<div class='wrap'>
-			<div class='band-head'>
+	<section class='module' data-hue='blue' aria-labelledby='how'>
+		<div class='wrap frame ruled'>
+			<Strip index='05' name='Connection' note='127.0.0.1:5037' />
+			<div class='pad band-head'>
 				<h2 id='how'>Works with the adb you already run</h2>
 				<p>
 					No drivers or background service of its own: ad3.vyu talks
@@ -371,13 +439,9 @@ const jsonLd = [
 				</p>
 			</div>
 			<ol class='chain'>
-				<li>
+				<li data-hue='blue'>
 					<div class='chain-node'>
-						<span
-							class='chain-light'
-							data-hue='blue'
-							aria-hidden='true'
-						></span>
+						<span class='led' aria-hidden='true'></span>
 						<h3>ad3.vyu</h3>
 					</div>
 					<p>
@@ -386,13 +450,9 @@ const jsonLd = [
 					</p>
 					<Icon name='arrow' class='chain-arrow' />
 				</li>
-				<li>
+				<li data-hue='amber'>
 					<div class='chain-node'>
-						<span
-							class='chain-light'
-							data-hue='amber'
-							aria-hidden='true'
-						></span>
+						<span class='led' aria-hidden='true'></span>
 						<h3>adb server</h3>
 					</div>
 					<p>
@@ -402,13 +462,9 @@ const jsonLd = [
 					</p>
 					<Icon name='arrow' class='chain-arrow' />
 				</li>
-				<li>
+				<li data-hue='green'>
 					<div class='chain-node'>
-						<span
-							class='chain-light'
-							data-hue='green'
-							aria-hidden='true'
-						></span>
+						<span class='led' aria-hidden='true'></span>
 						<h3>Your device</h3>
 					</div>
 					<p>
@@ -417,105 +473,122 @@ const jsonLd = [
 					</p>
 				</li>
 			</ol>
-			<div class='chain-note'>
-				<p>
-					Maestro and Playwright are your own installs. ad3.vyu starts
-					them, shows their output live, and keeps every run in{' '}
-					<FilePath value='Downloads/ad3-vyu/runs' />.
-				</p>
+			<p class='pad chain-note'>
+				Maestro and Playwright are your own installs. ad3.vyu starts
+				them, shows their output live, and keeps every run in{' '}
+				<FilePath value='Downloads/ad3-vyu/runs' />.
+			</p>
+		</div>
+	</section>
+
+	<section
+		class='module'
+		data-hue='blue'
+		aria-label='Requirements and questions'
+	>
+		<div class='wrap frame ruled'>
+			<Strip
+				index='06'
+				name='Requirements'
+				note='Windows 10 and 11, 64-bit'
+			/>
+			<div class='split'>
+				<div class='pad'>
+					<h2 id='needs'>What you need</h2>
+					<ul class='ticks'>
+						<li>
+							<strong>Windows 10 or 11</strong>,{' '}
+							<span class='nowrap'>64-bit</span>. The WebView2
+							Runtime comes with Windows 11; on Windows 10 the
+							installer adds it if it's missing.
+						</li>
+						<li>
+							<strong>Android SDK platform-tools</strong>, which
+							Android Studio installs. ad3.vyu uses the SDK's adb
+							and never ships its own.
+						</li>
+						<li>
+							<strong>An Android device</strong> with USB
+							debugging on, or an Android emulator.
+						</li>
+						<li>
+							<strong>For tests</strong>: the Maestro CLI and Java
+							17 or newer for flows; Node.js and a Playwright
+							project for web tests.
+						</li>
+					</ul>
+					<a class='more-link' href={withBase('docs/install/')}>
+						Install guide <Icon name='arrow' />
+					</a>
+				</div>
+				<div class='pad'>
+					<h2 id='questions'>Questions</h2>
+					<dl class='qa'>
+						<div>
+							<dt>Is ad3.vyu free?</dt>
+							<dd>
+								Yes. It's open source under the Apache License
+								2.0, with no account to create.
+							</dd>
+						</div>
+						<div>
+							<dt>Does it replace Android Studio?</dt>
+							<dd>
+								For day-to-day testing it replaces Running
+								Devices and Logcat. You still need the SDK
+								platform-tools, and Android Studio to build and
+								debug your code.
+							</dd>
+						</div>
+						<div>
+							<dt>Can Android Studio stay open?</dt>
+							<dd>
+								Yes. Both use the same adb server, and ad3.vyu
+								never restarts it.
+							</dd>
+						</div>
+						<div>
+							<dt>Does it run on macOS or Linux?</dt>
+							<dd>Not today. ad3.vyu is a Windows app.</dd>
+						</div>
+						<div>
+							<dt>Does it send my data anywhere?</dt>
+							<dd>
+								No. Its only internet requests download the
+								Android system images you ask for, from Google.
+							</dd>
+						</div>
+					</dl>
+					<a class='more-link' href={withBase('faq/')}>
+						All questions <Icon name='arrow' />
+					</a>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class='band' aria-label='Requirements and questions'>
-		<div class='wrap split'>
-			<div>
-				<h2 id='needs'>What you need</h2>
-				<ul class='ticks'>
-					<li>
-						<strong>Windows 10 or 11</strong>,{' '}
-						<span class='nowrap'>64-bit</span>. The WebView2 Runtime
-						comes with Windows 11; on Windows 10 the installer adds
-						it if it's missing.
-					</li>
-					<li>
-						<strong>Android SDK platform-tools</strong>, which
-						Android Studio installs. ad3.vyu uses the SDK's adb and
-						never ships its own.
-					</li>
-					<li>
-						<strong>An Android device</strong> with USB debugging
-						on, or an Android emulator.
-					</li>
-					<li>
-						<strong>For tests</strong>: the Maestro CLI and Java 17
-						or newer for flows; Node.js and a Playwright project for
-						web tests.
-					</li>
-				</ul>
-				<a class='more-link' href={withBase('docs/install/')}>
-					Install guide <Icon name='arrow' />
-				</a>
-			</div>
-			<div>
-				<h2 id='questions'>Questions</h2>
-				<dl class='qa'>
-					<div>
-						<dt>Is ad3.vyu free?</dt>
-						<dd>
-							Yes. It's open source under the Apache License 2.0,
-							with no account to create.
-						</dd>
+	<section
+		class='module closing'
+		data-hue='blue'
+		aria-labelledby='closing-title'
+	>
+		<div class='wrap frame ruled'>
+			<Strip index='07' name='Download' note='Free and open source' />
+			<div class='pad closing-grid'>
+				<BrandMark class='closing-mark' />
+				<div>
+					<h2 id='closing-title'>
+						<DotTitle text='Every device you plug in gets its own tab' />
+					</h2>
+					<div class='actions'>
+						<a class='button primary' href={downloadHref}>
+							<Icon name='download' size={18} />
+							Download for Windows
+						</a>
+						<a class='button' href={REPO_URL}>
+							Source on GitHub
+						</a>
 					</div>
-					<div>
-						<dt>Does it replace Android Studio?</dt>
-						<dd>
-							For day-to-day testing it replaces Running Devices
-							and Logcat. You still need the SDK platform-tools,
-							and Android Studio to build and debug your code.
-						</dd>
-					</div>
-					<div>
-						<dt>Can Android Studio stay open?</dt>
-						<dd>
-							Yes. Both use the same adb server, and ad3.vyu never
-							restarts it.
-						</dd>
-					</div>
-					<div>
-						<dt>Does it run on macOS or Linux?</dt>
-						<dd>Not today. ad3.vyu is a Windows app.</dd>
-					</div>
-					<div>
-						<dt>Does it send my data anywhere?</dt>
-						<dd>
-							No. Its only internet requests download the Android
-							system images you ask for, from Google.
-						</dd>
-					</div>
-				</dl>
-				<a class='more-link' href={withBase('faq/')}>
-					All questions <Icon name='arrow' />
-				</a>
-			</div>
-		</div>
-	</section>
-
-	<section class='closing' data-hue='blue' aria-labelledby='closing-title'>
-		<div class='wrap closing-grid'>
-			<BrandMark class='closing-mark' />
-			<div>
-				<h2 id='closing-title'>
-					<DotTitle text='Every device you plug in gets its own tab' />
-				</h2>
-				<div class='actions'>
-					<a class='button primary' href={downloadHref}>
-						<Icon name='download' size={18} />
-						Download for Windows
-					</a>
-					<a class='button' href={REPO_URL}>
-						Source on GitHub
-					</a>
 				</div>
 			</div>
 		</div>
