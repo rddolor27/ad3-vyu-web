@@ -19,7 +19,7 @@ export const websiteSchema = (homeUrl: string): JsonLd => ({
 	'@context': 'https://schema.org',
 	'@type': 'WebSite',
 	name: SITE_NAME,
-	alternateName: ['ad3 vyu', 'ad3vyu'],
+	alternateName: ['ad3.vyu', 'ad3 vyu', 'ad3vyu'],
 	url: homeUrl,
 	description: DESCRIPTION,
 })
@@ -32,7 +32,7 @@ export const softwareSchema = (
 	'@context': 'https://schema.org',
 	'@type': 'SoftwareApplication',
 	name: SITE_NAME,
-	alternateName: ['ad3 vyu', 'ad3vyu'],
+	alternateName: ['ad3.vyu', 'ad3 vyu', 'ad3vyu'],
 	description:
 		'Lightweight Android device viewer and test runner for Windows, built with Rust, for Android developers, POS developers and QA testers who need several screens at once, and friendly to AI agents: live mirrors of every device and its customer screen, logcat, files, terminals, emulators, Maestro flows and Playwright web tests.',
 	applicationCategory: 'DeveloperApplication',
