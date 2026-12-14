@@ -21,6 +21,14 @@ Accept the **Allow USB debugging?** prompt on the device. If no prompt appears, 
 
 Reconnect the cable, preferably to a port directly on the PC. ad3-vyu reconnects the screen and logcat when the device comes back. See [Connect a device](/docs/connect-a-device/#device-states).
 
+## The PC goes offline with a device
+
+If the PC and its emulators lose their internet when you turn on airplane mode or turn off Wi-Fi on a device, that device is probably USB tethering. Tethering turns the device into a network adapter for the PC (a "Remote NDIS" Ethernet adapter in Windows), and Windows prefers it to Wi-Fi, so the PC's traffic goes through the device. ad3-vyu marks a tethering device with a warning on its tab.
+
+- Turn off USB tethering on the device, under **Hotspot & tethering** in its network settings. adb only needs USB debugging.
+- Reconnect the PC to its Wi-Fi.
+- Restart any emulator that started while the PC was online through the device: an emulator keeps the DNS servers the PC had when it started.
+
 ## The mirror doesn't change
 
 A still screen sends no new frames, so the mirror only updates when something on the device changes. Touch the screen to check. If the picture looks wrong, choose **Reset video** in the toolbar to ask the device for a fresh key frame.
