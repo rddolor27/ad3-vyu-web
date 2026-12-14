@@ -23,7 +23,16 @@ const release = await getLatestRelease()
 const installer = release?.installer ?? null
 const downloadHref = installer?.url ?? withBase('download/')
 const spec = [
-	...(release ? [{ label: 'Version', value: release.version }] : []),
+	...(release
+		? [
+				{
+					label: 'Version',
+					value: release.prerelease
+						? `${release.version} (pre-release)`
+						: release.version,
+				},
+			]
+		: []),
 	...(installer
 		? [{ label: 'Installer', value: formatSize(installer.size) }]
 		: []),

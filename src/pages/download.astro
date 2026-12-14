@@ -18,6 +18,9 @@ import {
 
 const release = await getLatestRelease()
 const installer = release?.installer ?? null
+const versionLabel = release
+	? `${release.version}${release.prerelease ? ' (pre-release)' : ''}`
+	: null
 
 const screenshot = await getImage({ src: board, width: 1440, format: 'webp' })
 const homeUrl = absoluteUrl('', Astro.site)
@@ -42,7 +45,7 @@ const jsonLd = [
 			<Strip
 				index='00'
 				name='Download'
-				note={release ? `ad3-vyu ${release.version}` : 'ad3-vyu'}
+				note={versionLabel ? `ad3-vyu ${versionLabel}` : 'ad3-vyu'}
 			/>
 			<div class='pad page-head'>
 				<h1>Download ad3-vyu</h1>
@@ -60,10 +63,25 @@ const jsonLd = [
 					</h2>
 					{release && installer ? (
 						<>
-							<p class='release-status'>
-								Version {release.version}, released{' '}
+							<p
+								class:list={[
+									'release-status',
+									{ pending: release.prerelease },
+								]}
+							>
+								Version {versionLabel}, released{' '}
 								{formatDate(release.publishedAt)}
 							</p>
+							{release.prerelease && (
+								<p>
+									ad3-vyu is still being tested, so expect
+									rough edges. Report problems in the{' '}
+									<a href={`${REPO_URL}/issues`}>
+										GitHub issues
+									</a>
+									.
+								</p>
+							)}
 							<div class='actions'>
 								<a class='button primary' href={installer.url}>
 									<Icon name='download' size={18} />
@@ -98,8 +116,8 @@ const jsonLd = [
 					) : release ? (
 						<>
 							<p class='release-status pending'>
-								Version {release.version} has no Windows
-								installer attached
+								Version {versionLabel} has no Windows installer
+								attached
 							</p>
 							<p>
 								The release notes on GitHub list what it

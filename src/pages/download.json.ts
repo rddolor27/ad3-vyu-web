@@ -24,6 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
 			? {
 					version: release.version,
 					tag: release.tag,
+					prerelease: release.prerelease,
 					publishedAt: release.publishedAt,
 					notes: release.notesUrl,
 					installer: release.installer
