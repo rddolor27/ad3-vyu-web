@@ -1,6 +1,6 @@
 ---
 title: Mirror and control a device
-description: Use a device's live screen in ad3.vyu with the mouse and keyboard, and the toolbar for Back, Home, power, volume, rotation and capture.
+description: Use a device's live screen in ad3-vyu with the mouse and keyboard, and the toolbar for Back, Home, power, volume, rotation and capture.
 ---
 
 Each device tab opens on **Screen**: a live mirror of the device's main display. It's not a picture of the device; your clicks and keys reach the device itself.
@@ -38,11 +38,11 @@ The rotation lock is the one feature that changes a device setting, and only whe
 
 ## Power
 
-**Power** turns the screen off with the sleep key. To turn it on again, ad3.vyu presses the power key only after the device reports that it's asleep, so it never turns off a screen it meant to wake. See [Device safety](/docs/device-safety/).
+**Power** turns the screen off with the sleep key. To turn it on again, ad3-vyu presses the power key only after the device reports that it's asleep, so it never turns off a screen it meant to wake. See [Device safety](/docs/device-safety/).
 
 ## Emulators
 
-An emulator encodes its screen in software, so ad3.vyu streams it at up to 1280 pixels on the long side to keep the lag low. Devices stream at their own size.
+An emulator encodes its screen in software, so ad3-vyu streams it at up to 1280 pixels on the long side to keep the lag low. Devices stream at their own size.
 
 A still screen sends no new frames. That's normal: the mirror updates as soon as something on the screen changes.
 

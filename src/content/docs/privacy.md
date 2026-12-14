@@ -1,22 +1,22 @@
 ---
 title: Privacy
-description: 'What ad3.vyu and this website collect, which is nothing: no account, no telemetry, no analytics, and only the network connections the app needs.'
+description: 'What ad3-vyu and this website collect, which is nothing: no account, no telemetry, no analytics, and only the network connections the app needs.'
 ---
 
 ## The app
 
-ad3.vyu has no account, no telemetry and no analytics. It doesn't send your screens, logs, files or test results anywhere.
+ad3-vyu has no account, no telemetry and no analytics. It doesn't send your screens, logs, files or test results anywhere.
 
 The connections it makes:
 
 | Connection                                     | When                                                       | Why                                                                |
 | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ |
 | The adb server on `127.0.0.1:5037`, on your PC | While it runs                                              | To reach your devices                                              |
-| Loopback ports on `127.0.0.1`, on your PC      | While a screen is mirrored                                 | To pass video and input between ad3.vyu's own parts                |
+| Loopback ports on `127.0.0.1`, on your PC      | While a screen is mirrored                                 | To pass video and input between ad3-vyu's own parts                |
 | Devices on your local network                  | When adb finds devices over Wi-Fi and when you connect one | adb's own network discovery and connections, run by the adb server |
 | Google's servers (`dl.google.com`)             | Only when you list, download or update system images       | To get the Android system images you ask for                       |
 
-Everything ad3.vyu saves stays on your PC: its settings, its log, your screenshots, recordings and test runs. [Files and folders](/docs/files-and-folders/) lists where. Maestro test data is kept in memory and never saved.
+Everything ad3-vyu saves stays on your PC: its settings, its log, your screenshots, recordings and test runs. [Files and folders](/docs/files-and-folders/) lists where. Maestro test data is kept in memory and never saved.
 
 The Android SDK, Maestro and Playwright are separate programs with their own privacy terms.
 

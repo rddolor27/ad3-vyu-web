@@ -1,6 +1,6 @@
 ---
 title: Run flows on every device
-description: Run the same Maestro flows on several devices at once from ad3.vyu's All devices board.
+description: Run the same Maestro flows on several devices at once from ad3-vyu's All devices board.
 ---
 
 **Run flows**, on the [All devices](/docs/all-devices/) board, runs Maestro flows on several devices at once.

@@ -31,8 +31,8 @@ const jsonLd = [
 ---
 
 <SiteLayout
-	title='Download ad3.vyu for Windows'
-	description='Download ad3.vyu, the free Android device viewer and test runner for Windows 10 and 11: the installer, its SHA-256 checksum, requirements and install steps.'
+	title='Download ad3-vyu for Windows'
+	description='Download ad3-vyu, the free Android device viewer and test runner for Windows 10 and 11: the installer, its SHA-256 checksum, requirements and install steps.'
 	path='download/'
 	jsonLd={jsonLd}
 	current='download'
@@ -42,10 +42,10 @@ const jsonLd = [
 			<Strip
 				index='00'
 				name='Download'
-				note={release ? `ad3.vyu ${release.version}` : 'ad3.vyu'}
+				note={release ? `ad3-vyu ${release.version}` : 'ad3-vyu'}
 			/>
 			<div class='pad page-head'>
-				<h1>Download ad3.vyu</h1>
+				<h1>Download ad3-vyu</h1>
 				<p class='lede'>
 					Free for Windows 10 and 11,{' '}
 					<span class='nowrap'>64-bit</span>. Open source under the
@@ -105,7 +105,7 @@ const jsonLd = [
 								The release notes on GitHub list what it
 								includes. Installers are attached to each
 								release as{' '}
-								<FilePath value='ad3.vyu_<version>_x64-setup.exe' />
+								<FilePath value='ad3-vyu_<version>_x64-setup.exe' />
 								.
 							</p>
 							<div class='actions'>
@@ -123,9 +123,9 @@ const jsonLd = [
 							<p>
 								Installers are published on the GitHub Releases
 								page as{' '}
-								<FilePath value='ad3.vyu_<version>_x64-setup.exe' />
+								<FilePath value='ad3-vyu_<version>_x64-setup.exe' />
 								. Until the first one is out, you can build
-								ad3.vyu from source.
+								ad3-vyu from source.
 							</p>
 							<div class='actions'>
 								<a class='button' href={RELEASES_URL}>
@@ -151,7 +151,7 @@ const jsonLd = [
 						<li data-hue='red'>
 							<h3>Install the Android SDK platform-tools</h3>
 							<p>
-								They come with Android Studio. ad3.vyu uses the
+								They come with Android Studio. ad3-vyu uses the
 								SDK's adb, found through{' '}
 								<code>ANDROID_HOME</code>,{' '}
 								<code>ANDROID_SDK_ROOT</code> or{' '}
@@ -199,7 +199,7 @@ const jsonLd = [
 							: 'GitHub lists next to it'}
 						. In PowerShell, in your Downloads folder:
 					</p>
-					<pre><code>Get-FileHash .\ad3.vyu_*_x64-setup.exe -Algorithm SHA256</code></pre>
+					<pre><code>Get-FileHash .\ad3-vyu_*_x64-setup.exe -Algorithm SHA256</code></pre>
 				</section>
 
 				<section aria-labelledby='tests'>
@@ -207,7 +207,7 @@ const jsonLd = [
 					<ul>
 						<li>
 							<strong>Maestro flows</strong> need the Maestro CLI
-							and Java 17 or newer. ad3.vyu looks for{' '}
+							and Java 17 or newer. ad3-vyu looks for{' '}
 							<code>maestro.bat</code> on <code>PATH</code> and in{' '}
 							<FilePath value='.maestro/bin' /> in your user
 							folder, and for Java in <code>JAVA_HOME</code> or
@@ -217,7 +217,7 @@ const jsonLd = [
 							<strong>Web tests</strong> need Node.js and a
 							Playwright project with its packages installed and
 							its browsers downloaded (
-							<code>npx playwright install</code>). ad3.vyu runs
+							<code>npx playwright install</code>). ad3-vyu runs
 							the project's own copy of Playwright.
 						</li>
 					</ul>
@@ -247,7 +247,7 @@ const jsonLd = [
 					</ul>
 					<p>
 						To uninstall, use Installed apps in Windows Settings
-						(Apps &amp; features on Windows 10). What ad3.vyu saved
+						(Apps &amp; features on Windows 10). What ad3-vyu saved
 						in <FilePath value='Downloads/ad3-vyu' /> is left for
 						you to keep or delete.
 					</p>

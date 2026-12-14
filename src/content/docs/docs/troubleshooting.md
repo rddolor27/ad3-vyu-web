@@ -1,16 +1,16 @@
 ---
 title: Troubleshooting
-description: Fixes for common problems in ad3.vyu, from devices that don't show up to a still mirror, Wi-Fi connections, Maestro and Playwright.
+description: Fixes for common problems in ad3-vyu, from devices that don't show up to a still mirror, Wi-Fi connections, Maestro and Playwright.
 ---
 
 ## The installer is blocked
 
-Windows SmartScreen warns about installers that aren't code-signed, and ad3.vyu's isn't yet. Choose **More info**, then **Run anyway**. Check the installer's SHA-256 against the one on the [download page](/download/) first if you like.
+Windows SmartScreen warns about installers that aren't code-signed, and ad3-vyu's isn't yet. Choose **More info**, then **Run anyway**. Check the installer's SHA-256 against the one on the [download page](/download/) first if you like.
 
 ## A device doesn't show up
 
 - Check that USB debugging is on, and that the cable carries data: some cables only charge.
-- Run `adb devices` in a terminal. ad3.vyu shows what the adb server shows, so a device missing there is missing in ad3.vyu too. On Windows, some devices need their maker's USB driver.
+- Run `adb devices` in a terminal. ad3-vyu shows what the adb server shows, so a device missing there is missing in ad3-vyu too. On Windows, some devices need their maker's USB driver.
 - Try a USB port directly on the PC rather than a hub.
 
 ## A device says unauthorized
@@ -19,7 +19,7 @@ Accept the **Allow USB debugging?** prompt on the device. If no prompt appears, 
 
 ## A device keeps going offline
 
-Reconnect the cable, preferably to a port directly on the PC. ad3.vyu reconnects the screen and logcat when the device comes back. See [Connect a device](/docs/connect-a-device/#device-states).
+Reconnect the cable, preferably to a port directly on the PC. ad3-vyu reconnects the screen and logcat when the device comes back. See [Connect a device](/docs/connect-a-device/#device-states).
 
 ## The mirror doesn't change
 
@@ -27,7 +27,7 @@ A still screen sends no new frames, so the mirror only updates when something on
 
 ## An emulator's mirror looks smaller
 
-On purpose: an emulator encodes its screen in software, so ad3.vyu streams it at up to 1280 pixels on the long side to keep the lag low.
+On purpose: an emulator encodes its screen in software, so ad3-vyu streams it at up to 1280 pixels on the long side to keep the lag low.
 
 ## Wi-Fi
 
@@ -39,8 +39,8 @@ More in [Connect over Wi-Fi](/docs/wi-fi/).
 
 ## Maestro
 
-- **"Maestro isn't installed"**: install it from Git Bash, then choose **Check again**. ad3.vyu looks for `maestro.bat` on `PATH` and in `.maestro\bin` in your user folder.
-- **Java**: Maestro needs Java 17 or newer. If ad3.vyu finds no `JAVA_HOME` and no Android Studio runtime, Maestro uses the `java` on `PATH`.
+- **"Maestro isn't installed"**: install it from Git Bash, then choose **Check again**. ad3-vyu looks for `maestro.bat` on `PATH` and in `.maestro\bin` in your user folder.
+- **Java**: Maestro needs Java 17 or newer. If ad3-vyu finds no `JAVA_HOME` and no Android Studio runtime, Maestro uses the `java` on `PATH`.
 - **Run is disabled**: choose a flows folder with flows in it, wait for the device's current run to end, and close Maestro Studio.
 
 ## Playwright

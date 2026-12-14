@@ -36,7 +36,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 			attrs: {
 				property: 'og:image:alt',
 				content:
-					'ad3.vyu: two Android emulators mirrored side by side in one window',
+					'ad3-vyu: two Android emulators mirrored side by side in one window',
 			},
 		},
 		{

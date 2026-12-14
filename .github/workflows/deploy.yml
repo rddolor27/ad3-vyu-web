@@ -4,7 +4,7 @@ on:
     push:
         branches: [main]
     schedule:
-        # Daily, so the download page picks up a new ad3.vyu release.
+        # Daily, so the download page picks up a new ad3-vyu release.
         - cron: '17 3 * * *'
     workflow_dispatch:
 

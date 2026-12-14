@@ -85,7 +85,7 @@ const pathBreaks = {
 	},
 }
 
-const details = `ad3.vyu is a Windows desktop app (Windows 10 and 11). It is not a web service, an Android app or a library. It uses the adb server that is already running on the PC (127.0.0.1:5037), the same one Android Studio uses, and mirrors screens with scrcpy-server 5.0.1. It does not change device settings unless the user asks for it.
+const details = `ad3-vyu is a Windows desktop app (Windows 10 and 11). It is not a web service, an Android app or a library. It uses the adb server that is already running on the PC (127.0.0.1:5037), the same one Android Studio uses, and mirrors screens with scrcpy-server 5.0.1. It does not change device settings unless the user asks for it.
 
 Every documentation page is also available as Markdown at the same address with \`.md\` instead of the trailing slash:
 
@@ -99,7 +99,7 @@ Every documentation page is also available as Markdown at the same address with 
 - [Run Maestro flows](${page('docs/maestro.md')})
 - [Run Playwright web tests](${page('docs/web-tests.md')})
 - [Files and folders](${page('docs/files-and-folders.md')}): where config, logs, captures and runs are saved
-- [For AI agents](${page('agents.md')}): facts, paths and rules for agents working next to ad3.vyu
+- [For AI agents](${page('agents.md')}): facts, paths and rules for agents working next to ad3-vyu
 - [Latest release as JSON](${page('download.json')})`
 
 // https://astro.build/config
@@ -131,13 +131,13 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: 'ad3.vyu',
+			title: 'ad3-vyu',
 			description:
-				'ad3.vyu is a free, open-source Windows app for testing Android devices over USB: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.',
+				'ad3-vyu is a free, open-source Windows app for testing Android devices over USB: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.',
 			logo: {
 				dark: './src/assets/brand/lockup-on-dark.svg',
 				light: './src/assets/brand/lockup-on-light.svg',
-				alt: 'ad3.vyu',
+				alt: 'ad3-vyu',
 				replacesTitle: true,
 			},
 			favicon: '/favicon.svg',
@@ -208,9 +208,9 @@ export default defineConfig({
 			],
 			plugins: [
 				starlightLlmsTxt({
-					projectName: 'ad3.vyu',
+					projectName: 'ad3-vyu',
 					description:
-						'ad3.vyu is a free, open-source (Apache-2.0) Windows desktop app for testing Android devices over USB or Wi-Fi: a clickable live mirror of each device and its customer screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
+						'ad3-vyu is a free, open-source (Apache-2.0) Windows desktop app for testing Android devices over USB or Wi-Fi: a clickable live mirror of each device and its customer screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
 					details,
 					optionalLinks: [
 						{

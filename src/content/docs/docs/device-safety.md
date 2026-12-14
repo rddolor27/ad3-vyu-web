@@ -1,9 +1,9 @@
 ---
 title: Device safety
-description: What ad3.vyu never does to a device or to the adb server, and why, including the wake key that puts some POS terminals to sleep.
+description: What ad3-vyu never does to a device or to the adb server, and why, including the wake key that puts some POS terminals to sleep.
 ---
 
-ad3.vyu was built for testing on POS terminals that sit on a counter all day, next to Android Studio. These rules hold in every version, with no setting to turn them off.
+ad3-vyu was built for testing on POS terminals that sit on a counter all day, next to Android Studio. These rules hold in every version, with no setting to turn them off.
 
 ## Keys and displays
 
@@ -18,12 +18,12 @@ ad3.vyu was built for testing on POS terminals that sit on a counter all day, ne
 
 ## Logs and settings
 
-- **It never clears the device's log.** Clear in [Logcat](/docs/logcat/) only empties ad3.vyu's list.
+- **It never clears the device's log.** Clear in [Logcat](/docs/logcat/) only empties ad3-vyu's list.
 - **It doesn't change device settings**, such as stay awake, show touches or the screen timeout. The one exception is the [rotation lock](/docs/mirror/#rotation-lock), and only when you pick it.
 
 ## Sessions
 
-- **It cleans up after itself.** When a mirror session ends, ad3.vyu closes its connections in order and makes sure the scrcpy server on the device has stopped.
+- **It cleans up after itself.** When a mirror session ends, ad3-vyu closes its connections in order and makes sure the scrcpy server on the device has stopped.
 - **It treats a dropped USB link as temporary** and reconnects when the device comes back.
 
 ## Test runs

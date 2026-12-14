@@ -61,7 +61,7 @@ const shots = await Promise.all([
 		label: 'All devices',
 		caption:
 			'All devices puts every screen on one board. Drag, resize or hide the tiles, record the whole board as one MP4, or run the same flows on every device.',
-		alt: 'The ad3.vyu window on the All devices tab: a Pixel Tablet emulator showing Settings and a POS emulator showing its home screen, side by side.',
+		alt: 'The ad3-vyu window on the All devices tab: a Pixel Tablet emulator showing Settings and a POS emulator showing its home screen, side by side.',
 		hotspot: { left: 0.6, width: 8 },
 	}),
 	tourShot(device, {
@@ -69,7 +69,7 @@ const shots = await Promise.all([
 		label: 'Device tab',
 		caption:
 			"Each device has its own tab: the live screen with its toolbar, and the device's logcat, terminal and tests underneath.",
-		alt: "The ad3.vyu window on a POS emulator's tab: the live screen with its toolbar above, and the logcat panel below.",
+		alt: "The ad3-vyu window on a POS emulator's tab: the live screen with its toolbar above, and the logcat panel below.",
 		hotspot: { left: 28.9, width: 14.5 },
 	}),
 	tourShot(web, {
@@ -77,7 +77,7 @@ const shots = await Promise.all([
 		label: 'Web tests',
 		caption:
 			'The Web tab runs a Playwright project in Chromium, Chrome and Edge, one run per browser, each with its report and files.',
-		alt: 'The ad3.vyu Web tests tab: three passed runs of a demo shop project in Edge, Chrome and Chromium, with the browser and spec file choices on the left.',
+		alt: 'The ad3-vyu Web tests tab: three passed runs of a demo shop project in Edge, Chrome and Chromium, with the browser and spec file choices on the left.',
 		hotspot: { left: 9.1, width: 4.6 },
 	}),
 ])
@@ -93,7 +93,7 @@ const jsonLd = [
 ---
 
 <SiteLayout
-	title='ad3.vyu: Android screens, logcat and tests in one Windows app'
+	title='ad3-vyu: Android screens, logcat and tests in one Windows app'
 	description='A free, open-source Windows app for Android testing: clickable mirrors of every device, logcat, files, emulators, Maestro flows and Playwright web tests.'
 	path=''
 	jsonLd={jsonLd}
@@ -103,7 +103,7 @@ const jsonLd = [
 		<div class='wrap frame'>
 			<Strip
 				index='00'
-				name='ad3.vyu'
+				name='ad3-vyu'
 				note='Android testing on Windows, over USB or Wi-Fi'
 			>
 				<span class='led' data-hue='red' style='--i: 0'></span>
@@ -122,7 +122,7 @@ const jsonLd = [
 				</h1>
 				<div class='hero-side' data-enter style='--d: 1'>
 					<p class='lede'>
-						ad3.vyu gives every Android device you connect its own
+						ad3-vyu gives every Android device you connect its own
 						tab: a live screen you can click, its customer display
 						and its logcat. Maestro flows and Playwright web tests
 						run in the same window.
@@ -209,7 +209,7 @@ const jsonLd = [
 						sizes={WIDE_SIZES}
 						format='webp'
 						quality={88}
-						alt='A POS emulator tab in ad3.vyu: the device name and state, Stop emulator and Choose app, the toolbar with Back, Home, Recent apps, power, volume, rotation, screenshot and Record, and the live home screen below.'
+						alt='A POS emulator tab in ad3-vyu: the device name and state, Stop emulator and Choose app, the toolbar with Back, Home, Recent apps, power, volume, rotation, screenshot and Record, and the live home screen below.'
 					/>
 				</figure>
 			</div>
@@ -265,7 +265,7 @@ const jsonLd = [
 						sizes='(min-width: 1320px) 1140px, (min-width: 761px) calc(100vw - 80px), 760px'
 						format='webp'
 						quality={88}
-						alt='The logcat panel in ad3.vyu: level, tag and search filters, the regex toggle, Only my app, Pause and Clear, above colour-coded log lines.'
+						alt='The logcat panel in ad3-vyu: level, tag and search filters, the regex toggle, Only my app, Pause and Clear, above colour-coded log lines.'
 					/>
 				</figure>
 			</div>
@@ -294,7 +294,7 @@ const jsonLd = [
 					<ul class='ticks'>
 						<li>
 							<strong>Test data</strong> as <code>KEY=value</code>{' '}
-							lines, kept in memory only until ad3.vyu closes.
+							lines, kept in memory only until ad3-vyu closes.
 						</li>
 						<li>
 							<strong>Your clicks are blocked</strong> while
@@ -433,7 +433,7 @@ const jsonLd = [
 			<div class='pad band-head'>
 				<h2 id='how'>Works with the adb you already run</h2>
 				<p>
-					No drivers or background service of its own: ad3.vyu talks
+					No drivers or background service of its own: ad3-vyu talks
 					to the adb server Android Studio uses, through the SDK's own
 					adb.
 				</p>
@@ -442,7 +442,7 @@ const jsonLd = [
 				<li data-hue='blue'>
 					<div class='chain-node'>
 						<span class='led' aria-hidden='true'></span>
-						<h3>ad3.vyu</h3>
+						<h3>ad3-vyu</h3>
 					</div>
 					<p>
 						On your PC: mirrors, logcat, files, terminals and test
@@ -457,7 +457,7 @@ const jsonLd = [
 					</div>
 					<p>
 						<code>127.0.0.1:5037</code>, shared with Android Studio.
-						If nothing is listening, ad3.vyu starts it with the
+						If nothing is listening, ad3-vyu starts it with the
 						SDK's adb. It never stops or restarts the server.
 					</p>
 					<Icon name='arrow' class='chain-arrow' />
@@ -474,7 +474,7 @@ const jsonLd = [
 				</li>
 			</ol>
 			<p class='pad chain-note'>
-				Maestro and Playwright are your own installs. ad3.vyu starts
+				Maestro and Playwright are your own installs. ad3-vyu starts
 				them, shows their output live, and keeps every run in{' '}
 				<FilePath value='Downloads/ad3-vyu/runs' />.
 			</p>
@@ -504,7 +504,7 @@ const jsonLd = [
 						</li>
 						<li>
 							<strong>Android SDK platform-tools</strong>, which
-							Android Studio installs. ad3.vyu uses the SDK's adb
+							Android Studio installs. ad3-vyu uses the SDK's adb
 							and never ships its own.
 						</li>
 						<li>
@@ -525,7 +525,7 @@ const jsonLd = [
 					<h2 id='questions'>Questions</h2>
 					<dl class='qa'>
 						<div>
-							<dt>Is ad3.vyu free?</dt>
+							<dt>Is ad3-vyu free?</dt>
 							<dd>
 								Yes. It's open source under the Apache License
 								2.0, with no account to create.
@@ -543,13 +543,13 @@ const jsonLd = [
 						<div>
 							<dt>Can Android Studio stay open?</dt>
 							<dd>
-								Yes. Both use the same adb server, and ad3.vyu
+								Yes. Both use the same adb server, and ad3-vyu
 								never restarts it.
 							</dd>
 						</div>
 						<div>
 							<dt>Does it run on macOS or Linux?</dt>
-							<dd>Not today. ad3.vyu is a Windows app.</dd>
+							<dd>Not today. ad3-vyu is a Windows app.</dd>
 						</div>
 						<div>
 							<dt>Does it send my data anywhere?</dt>

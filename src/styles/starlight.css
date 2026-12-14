@@ -1,4 +1,4 @@
-/* Starlight themed with the ad3.vyu palette. Unlayered, so it wins over Starlight's layered defaults. */
+/* Starlight themed with the ad3-vyu palette. Unlayered, so it wins over Starlight's layered defaults. */
 :root {
 	--sl-font: var(--ad3-font-body);
 	--sl-font-mono: var(--ad3-font-mono);

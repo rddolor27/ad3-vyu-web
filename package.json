@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"description": "Website and documentation for ad3.vyu, an Android device viewer and test runner for Windows.",
+	"description": "Website and documentation for ad3-vyu, an Android device viewer and test runner for Windows.",
 	"license": "Apache-2.0",
 	"packageManager": "pnpm@10.12.1",
 	"engines": {

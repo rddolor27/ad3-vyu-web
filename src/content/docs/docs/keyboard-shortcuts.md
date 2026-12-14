@@ -1,6 +1,6 @@
 ---
 title: Keyboard and mouse shortcuts
-description: Every keyboard shortcut and mouse action in ad3.vyu, for device tabs, the mirror, logcat and the file browser.
+description: Every keyboard shortcut and mouse action in ad3-vyu, for device tabs, the mirror, logcat and the file browser.
 ---
 
 ## Anywhere

@@ -1,13 +1,13 @@
 ---
 title: Run Playwright web tests
-description: Run a Playwright project's tests in Chromium, Chrome and Edge from ad3.vyu's Web tab, record new tests, and open reports and UI mode.
+description: Run a Playwright project's tests in Chromium, Chrome and Edge from ad3-vyu's Web tab, record new tests, and open reports and UI mode.
 ---
 
-The **Web** tab runs a [Playwright](https://playwright.dev) project's tests in desktop browsers. ad3.vyu uses the project's own copy of Playwright: see [Install](/docs/install/#playwright-web-tests).
+The **Web** tab runs a [Playwright](https://playwright.dev) project's tests in desktop browsers. ad3-vyu uses the project's own copy of Playwright: see [Install](/docs/install/#playwright-web-tests).
 
 ## Choose the project
 
-**Choose project…** picks a folder with a `playwright.config` file and `@playwright/test` installed. ad3.vyu lists its browsers and spec files. **Change…** picks another project, and the refresh button lists them again.
+**Choose project…** picks a folder with a `playwright.config` file and `@playwright/test` installed. ad3-vyu lists its browsers and spec files. **Change…** picks another project, and the refresh button lists them again.
 
 ## Pick what to run
 
@@ -36,4 +36,4 @@ Under **Record a test**, enter the address to record on, pick a browser, and cho
 
 ## Coming next
 
-Web tests in anti-detect browsers, starting with [Camoufox](https://camoufox.com), a Firefox build that controls its browser fingerprint. It isn't in ad3.vyu yet.
+Web tests in anti-detect browsers, starting with [Camoufox](https://camoufox.com), a Firefox build that controls its browser fingerprint. It isn't in ad3-vyu yet.

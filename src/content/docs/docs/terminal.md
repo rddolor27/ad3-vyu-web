@@ -1,6 +1,6 @@
 ---
 title: Terminal
-description: Open a device shell, or a PowerShell, Git Bash or Command Prompt terminal in your project folder that already targets the device, from ad3.vyu.
+description: Open a device shell, or a PowerShell, Git Bash or Command Prompt terminal in your project folder that already targets the device, from ad3-vyu.
 ---
 
 **Terminal** is a tab under a device's screen. It has two kinds of terminal.

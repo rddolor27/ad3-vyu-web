@@ -1,10 +1,10 @@
-export const SITE_NAME = 'ad3.vyu'
+export const SITE_NAME = 'ad3-vyu'
 
 export const PRODUCT_PHRASE =
 	'an Android device viewer and test runner for Windows'
 
 export const DESCRIPTION =
-	'ad3.vyu is a free, open-source Windows app for testing Android devices over USB: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.'
+	'ad3-vyu is a free, open-source Windows app for testing Android devices over USB: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.'
 
 export const REPO_URL = 'https://github.com/rddolor27/ad3-vyu'
 export const RELEASES_URL = `${REPO_URL}/releases`

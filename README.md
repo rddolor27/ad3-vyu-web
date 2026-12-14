@@ -1,6 +1,6 @@
 # ad3-vyu-web
 
-The website for [ad3.vyu](https://github.com/rddolor27/ad3-vyu): the landing page, the download page and the documentation. Built with [Astro](https://astro.build), [Starlight](https://starlight.astro.build) and React, as a static site for GitHub Pages.
+The website for [ad3-vyu](https://github.com/rddolor27/ad3-vyu): the landing page, the download page and the documentation. Built with [Astro](https://astro.build), [Starlight](https://starlight.astro.build) and React, as a static site for GitHub Pages.
 
 ## Develop
 
@@ -71,7 +71,7 @@ Without a published release, the download page says so and links to GitHub Relea
 
 ## Screenshots
 
-`src/assets/screens/` holds screenshots of ad3.vyu 0.0.1 at twice the size (2880 px wide), taken with two Android emulators and a small demo Playwright project. When you retake them, show nothing that can't be published: no real data, no private apps. If the app's tab bar moves, update the tour's hotspots in `src/pages/index.astro`.
+`src/assets/screens/` holds screenshots of ad3-vyu 0.0.1 at twice the size (2880 px wide), taken with two Android emulators and a small demo Playwright project. When you retake them, show nothing that can't be published: no real data, no private apps. If the app's tab bar moves, update the tour's hotspots in `src/pages/index.astro`.
 
 `public/og.png` (1200×630) is the social preview image.
 

@@ -1,6 +1,6 @@
 ---
 title: Run Maestro flows
-description: Run Maestro flows on a device from ad3.vyu's Tests panel, with test data, pre-run warnings, live output, screenshots and one-click reruns.
+description: Run Maestro flows on a device from ad3-vyu's Tests panel, with test data, pre-run warnings, live output, screenshots and one-click reruns.
 ---
 
 **Tests** is a tab under each device's screen. It runs [Maestro](https://maestro.dev) flows on that device and keeps every run's results. Maestro is your own install: see [Install](/docs/install/#maestro-flows).
@@ -14,13 +14,13 @@ description: Run Maestro flows on a device from ad3.vyu's Tests panel, with test
 
 ## Test data
 
-Type test data in **Test data**, one `KEY=value` per line, such as `USERNAME=cashier`. Flows use them as `${KEY}`. ad3.vyu keeps them in memory until it closes and never saves them.
+Type test data in **Test data**, one `KEY=value` per line, such as `USERNAME=cashier`. Flows use them as `${KEY}`. ad3-vyu keeps them in memory until it closes and never saves them.
 
 ## Run
 
 **Run all**, or **Run 1 flow** or **Run N flows** when some are checked, starts the run. **Stop** ends it.
 
-Before a run, ad3.vyu reads the flows and lists warnings for steps that:
+Before a run, ad3-vyu reads the flows and lists warnings for steps that:
 
 - press the wake key or the power key,
 - change airplane mode or the rotation setting,
@@ -45,6 +45,6 @@ Each run lists its passed and failed flows, failure messages, screenshots and li
 
 ## If Maestro isn't found
 
-The panel says "Maestro isn't installed", with the install command and a **Copy** button. Install Maestro from Git Bash, then choose **Check again**. Maestro also needs Java 17 or newer: ad3.vyu uses `JAVA_HOME` or Android Studio's bundled runtime, and otherwise the `java` on `PATH`.
+The panel says "Maestro isn't installed", with the install command and a **Copy** button. Install Maestro from Git Bash, then choose **Check again**. Maestro also needs Java 17 or newer: ad3-vyu uses `JAVA_HOME` or Android Studio's bundled runtime, and otherwise the `java` on `PATH`.
 
 To run the same flows on several devices at once, see [Run flows on every device](/docs/maestro-all-devices/).

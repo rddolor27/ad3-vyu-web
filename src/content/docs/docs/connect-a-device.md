@@ -1,6 +1,6 @@
 ---
 title: Connect a device
-description: Turn on USB debugging, accept the prompt, and read the device states ad3.vyu shows next to each device.
+description: Turn on USB debugging, accept the prompt, and read the device states ad3-vyu shows next to each device.
 ---
 
 ## Over USB
@@ -10,7 +10,7 @@ description: Turn on USB debugging, accept the prompt, and read the device state
 3. Connect the device to the PC with a USB cable that carries data.
 4. Accept the **Allow USB debugging?** prompt on the device.
 
-The device opens as a tab. ad3.vyu sees what the adb server sees: a device listed by `adb devices` shows up in ad3.vyu too.
+The device opens as a tab. ad3-vyu sees what the adb server sees: a device listed by `adb devices` shows up in ad3-vyu too.
 
 To connect without a cable, see [Connect over Wi-Fi](/docs/wi-fi/). Emulators are covered in [Emulators](/docs/emulators/).
 
@@ -31,6 +31,6 @@ The square next to a device's name shows its state: green when it's online, ambe
 
 ## When a USB link drops
 
-USB links drop now and then, more often through hubs. ad3.vyu treats a drop as temporary: when the device comes back, its screen and logcat reconnect on their own.
+USB links drop now and then, more often through hubs. ad3-vyu treats a drop as temporary: when the device comes back, its screen and logcat reconnect on their own.
 
 More fixes are in [Troubleshooting](/docs/troubleshooting/).

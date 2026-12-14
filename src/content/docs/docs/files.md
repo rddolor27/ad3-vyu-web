@@ -1,6 +1,6 @@
 ---
 title: Device files
-description: Browse a device's files in ad3.vyu, open them on the PC, upload, save, create and delete, including the private data of debuggable apps.
+description: Browse a device's files in ad3-vyu, open them on the PC, upload, save, create and delete, including the private data of debuggable apps.
 ---
 
 **Files**, at the top right of a device tab, shows the device's files as a tree with each entry's name, permissions and date.
@@ -29,4 +29,4 @@ Top-level folders, the main storage folders and the folder that holds every app'
 
 ## App data
 
-Android keeps an app's private files out of reach of adb. For apps built as debuggable, such as your debug builds, ad3.vyu reaches them through `run-as`, as Android Studio does. Enter the package name in the **App data** box and choose **Show app data**. A `run-as` badge shows while you work in that app's folder.
+Android keeps an app's private files out of reach of adb. For apps built as debuggable, such as your debug builds, ad3-vyu reaches them through `run-as`, as Android Studio does. Enter the package name in the **App data** box and choose **Show app data**. A `run-as` badge shows while you work in that app's folder.

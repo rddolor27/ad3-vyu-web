@@ -1,13 +1,13 @@
 ---
 title: Customer screens
-description: How ad3.vyu finds a device's second display, such as a POS terminal's customer screen, and mirrors it next to the main screen, view-only.
+description: How ad3-vyu finds a device's second display, such as a POS terminal's customer screen, and mirrors it next to the main screen, view-only.
 ---
 
-Many POS terminals have a second display that faces the customer. ad3.vyu finds it and mirrors it next to the main screen, so you can check what the customer sees without walking round the counter.
+Many POS terminals have a second display that faces the customer. ad3-vyu finds it and mirrors it next to the main screen, so you can check what the customer sees without walking round the counter.
 
 ## How it's found
 
-ad3.vyu treats a display as a customer screen when it:
+ad3-vyu treats a display as a customer screen when it:
 
 - isn't the main display (its id isn't 0),
 - is a presentation display, the kind Android apps draw customer-facing content on,

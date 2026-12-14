@@ -21,7 +21,7 @@ const AI_CRAWLERS = [
 export const GET: APIRoute = ({ site }) => {
 	const sitemap = new URL(withBase('sitemap-index.xml'), site).href
 	const lines = [
-		'# ad3.vyu: every crawler is welcome, search engines and AI crawlers alike.',
+		'# ad3-vyu: every crawler is welcome, search engines and AI crawlers alike.',
 		`# A guide for AI agents: ${new URL(withBase('llms.txt'), site).href}`,
 		'User-agent: *',
 		...AI_CRAWLERS.map((agent) => `User-agent: ${agent}`),

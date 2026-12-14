@@ -61,7 +61,7 @@ export const WindowTour = ({ shots, sizes }: WindowTourProps): JSX.Element => {
 				<div
 					className='tour-tabs'
 					role='tablist'
-					aria-label='Views of the ad3.vyu window'
+					aria-label='Views of the ad3-vyu window'
 				>
 					{shots.map((shot, index) => (
 						<button
@@ -123,7 +123,7 @@ export const WindowTour = ({ shots, sizes }: WindowTourProps): JSX.Element => {
 							/>
 						))}
 					</svg>
-					<span>ad3.vyu</span>
+					<span>ad3-vyu</span>
 					<span className='tour-caption-buttons'>
 						<svg viewBox='0 0 10 10' width='10' height='10'>
 							<path d='M0 5h10' />

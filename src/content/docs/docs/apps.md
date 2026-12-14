@@ -1,11 +1,11 @@
 ---
 title: Apps
-description: Install an APK by dropping it on a device's screen, and restart, force stop or clear the data of your app from ad3.vyu.
+description: Install an APK by dropping it on a device's screen, and restart, force stop or clear the data of your app from ad3-vyu.
 ---
 
 ## Install an APK
 
-Drop an `.apk` file on a device's screen, or choose **Install APK…** in the app menu. ad3.vyu installs it with `pm install -r -t -d`: it replaces an installed version, accepts test builds and allows a lower version code.
+Drop an `.apk` file on a device's screen, or choose **Install APK…** in the app menu. ad3-vyu installs it with `pm install -r -t -d`: it replaces an installed version, accepts test builds and allows a lower version code.
 
 ## Choose your app
 

@@ -1,6 +1,6 @@
 ---
 title: Screenshots and recordings
-description: Take screenshots and record MP4 videos of a device's screen, its customer screen, or the whole All devices board in ad3.vyu.
+description: Take screenshots and record MP4 videos of a device's screen, its customer screen, or the whole All devices board in ad3-vyu.
 ---
 
 ## Screenshots

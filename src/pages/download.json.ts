@@ -38,7 +38,7 @@ export const GET: APIRoute = async ({ site }) => {
 			: null,
 		requirements: [
 			'Windows 10 or 11, 64-bit, with the WebView2 Runtime (the installer adds it on Windows 10 if it is missing)',
-			'Android SDK platform-tools; ad3.vyu uses the SDK adb found through ANDROID_HOME, ANDROID_SDK_ROOT or %LOCALAPPDATA%\\Android\\Sdk',
+			'Android SDK platform-tools; ad3-vyu uses the SDK adb found through ANDROID_HOME, ANDROID_SDK_ROOT or %LOCALAPPDATA%\\Android\\Sdk',
 			'An Android device with USB debugging on, or an Android emulator',
 			'Optional, for Maestro flows: the Maestro CLI and Java 17 or newer',
 			'Optional, for web tests: Node.js and a Playwright project with its packages and browsers installed',
