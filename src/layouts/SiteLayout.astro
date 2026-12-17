@@ -10,7 +10,7 @@ import {
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
 import { type JsonLd, serializeJsonLd, websiteSchema } from '../lib/schema'
-import { absoluteUrl, SITE_NAME, withBase } from '../site'
+import { absoluteUrl, canonicalUrl, SITE_NAME, withBase } from '../site'
 
 interface Props {
 	title: string
@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { title, description, path, jsonLd = [], current } = Astro.props
-const canonical = absoluteUrl(path, Astro.site)
+const canonical = canonicalUrl(path)
 const ogImage = absoluteUrl('og.png', Astro.site)
 const data = [websiteSchema(absoluteUrl('', Astro.site)), ...jsonLd]
 ---

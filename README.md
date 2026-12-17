@@ -75,6 +75,7 @@ Cloudflare only builds on a push, so the download page doesn't pick up a new app
 
 ## Search engines and AI crawlers
 
+- Every copy of the site, GitHub Pages included, names `https://ad3-vyu.com` as canonical, so search engines treat that domain as the main one. It's `CANONICAL_ORIGIN` in `src/site.ts`.
 - `robots.txt` and `llms.txt` only count at the root of a host. Under `rddolor27.github.io/ad3-vyu-web/`, crawlers read `rddolor27.github.io/robots.txt` instead. There is none, which allows everything, and `llms.txt` is found through links. A custom domain with an empty `BASE_PATH` puts both at the root.
 - **Google Search Console**: on a custom domain, add a Domain property and verify it with the `TXT` record Google gives you at the registrar. Otherwise add a URL-prefix property and choose the HTML tag method: put the tag's `content` value in the `GOOGLE_SITE_VERIFICATION` variable and redeploy. Then submit `sitemap-index.xml` under **Sitemaps**.
 - **Bing Webmaster Tools**: import the site from Search Console, or verify with `BING_SITE_VERIFICATION` the same way.

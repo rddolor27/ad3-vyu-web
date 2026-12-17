@@ -29,3 +29,10 @@ export const withBase = (path: string): string => {
 /** The absolute URL of a site path, for canonical links, Open Graph and JSON-LD. */
 export const absoluteUrl = (path: string, site: URL | undefined): string =>
 	new URL(withBase(path), site ?? 'https://rddolor27.github.io').href
+
+/** The site's main address. Every copy, GitHub Pages included, names it as canonical. */
+export const CANONICAL_ORIGIN = 'https://ad3-vyu.com'
+
+/** The address search engines should index for a site path, whichever host serves this build. */
+export const canonicalUrl = (path: string): string =>
+	new URL(path.replace(/^\/+/, ''), `${CANONICAL_ORIGIN}/`).href

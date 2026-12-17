@@ -13,7 +13,7 @@ import {
 	techArticleSchema,
 	websiteSchema,
 } from './lib/schema'
-import { absoluteUrl, SITE_NAME, withBase } from './site'
+import { absoluteUrl, canonicalUrl, SITE_NAME, withBase } from './site'
 
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute
@@ -75,6 +75,15 @@ export const onRequest = defineRouteMiddleware((context) => {
 	}
 
 	if (id === '404') return
+
+	// Starlight builds these from the host it's served on; the main address is the same for every copy.
+	const canonical = canonicalUrl(`${id}/`)
+	for (const { tag, attrs } of head) {
+		if (tag === 'link' && attrs?.rel === 'canonical') attrs.href = canonical
+		if (tag === 'meta' && attrs?.property === 'og:url') {
+			attrs.content = canonical
+		}
+	}
 
 	head.push({
 		tag: 'link',
