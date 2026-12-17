@@ -1,0 +1,12 @@
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	// Must match the Worker's name in the Cloudflare dashboard.
+	"name": "ad3-vyu-web",
+	"compatibility_date": "2026-12-10",
+	// A static site: no Worker script, only the files `pnpm build` writes.
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "force-trailing-slash",
+		"not_found_handling": "404-page",
+	},
+}

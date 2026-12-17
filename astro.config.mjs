@@ -10,10 +10,19 @@ const site = (process.env.SITE_URL || 'https://rddolor27.github.io').replace(
 	/\/+$/,
 	'',
 )
+// Cloudflare's build sets WORKERS_CI and always serves the site from the root of its host.
+const onCloudflare = process.env.WORKERS_CI === '1'
+if (onCloudflare && !process.env.SITE_URL) {
+	console.warn(
+		`SITE_URL is not set: canonical URLs and the sitemap will point to ${site}. Set it in the Worker's build variables.`,
+	)
+}
 // On a custom domain configure-pages gives an empty base_path, and an empty variable may not reach the build at all.
 const basePath = (
 	process.env.BASE_PATH ||
-	(new URL(site).hostname.endsWith('.github.io') ? '/ad3-vyu-web' : '')
+	(!onCloudflare && new URL(site).hostname.endsWith('.github.io')
+		? '/ad3-vyu-web'
+		: '')
 ).replace(/\/+$/, '')
 const base = basePath === '' ? '/' : basePath
 const root = `${site}${basePath}/`
