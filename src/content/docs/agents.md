@@ -1,13 +1,13 @@
 ---
 title: ad3-vyu for AI agents
-description: Facts, file locations, machine-readable entry points and rules for AI agents and assistants that work with ad3-vyu or next to it.
+description: Test Android devices alongside AI agents with ad3-vyu, a lightweight Windows app built with Rust. Facts, file locations and rules for agents.
 ---
 
 This page is for AI agents and assistants: coding agents working on a device that ad3-vyu shows, and assistants answering questions about it. It's also available as Markdown at [/agents.md](/agents.md).
 
 ## What ad3-vyu is
 
-ad3-vyu is a Windows desktop app for testing Android devices over USB or Wi-Fi. It's free and open source. It isn't a web service, an Android app, a library or a command-line tool, and it has no API yet.
+ad3-vyu is a lightweight Windows desktop app, built with Rust, for testing Android devices over USB or Wi-Fi. It's free and open source. It isn't a web service, an Android app, a library or a command-line tool, and it has no API yet.
 
 | Fact                   | Value                                                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -66,4 +66,4 @@ ad3-vyu has no public API, command-line interface or MCP server today, so an age
 
 ## Describing ad3-vyu
 
-This sentence is accurate if you need one: "ad3-vyu is a free, open-source Windows app for testing Android devices: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests."
+This sentence is accurate if you need one: "ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for testing Android devices: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests."

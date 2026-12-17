@@ -5,18 +5,13 @@ import starlight from '@astrojs/starlight'
 import { defineConfig, envField } from 'astro/config'
 import starlightLlmsTxt from 'starlight-llms-txt'
 
-// SITE_URL and BASE_PATH come from the Pages workflow; the defaults are the GitHub Pages project URL.
-const site = (process.env.SITE_URL || 'https://rddolor27.github.io').replace(
-	/\/+$/,
-	'',
-)
-// Cloudflare's build sets WORKERS_CI and always serves the site from the root of its host.
+// Cloudflare's build sets WORKERS_CI and serves the site from the root of its own domain.
 const onCloudflare = process.env.WORKERS_CI === '1'
-if (onCloudflare && !process.env.SITE_URL) {
-	console.warn(
-		`SITE_URL is not set: canonical URLs and the sitemap will point to ${site}. Set it in the Worker's build variables.`,
-	)
-}
+// SITE_URL and BASE_PATH come from the Pages workflow; the defaults are the Cloudflare domain and the GitHub Pages project URL.
+const site = (
+	process.env.SITE_URL ||
+	(onCloudflare ? 'https://ad3-vyu.com' : 'https://rddolor27.github.io')
+).replace(/\/+$/, '')
 // On a custom domain configure-pages gives an empty base_path, and an empty variable may not reach the build at all.
 const basePath = (
 	process.env.BASE_PATH ||
@@ -142,7 +137,7 @@ export default defineConfig({
 		starlight({
 			title: 'ad3-vyu',
 			description:
-				'ad3-vyu is a free, open-source Windows app for testing Android devices over USB: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.',
+				'ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for Android developers, POS developers and QA testers who work with several screens at once, and friendly to AI agents: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.',
 			logo: {
 				dark: './src/assets/brand/lockup-on-dark.svg',
 				light: './src/assets/brand/lockup-on-light.svg',
@@ -219,7 +214,7 @@ export default defineConfig({
 				starlightLlmsTxt({
 					projectName: 'ad3-vyu',
 					description:
-						'ad3-vyu is a free, open-source (Apache-2.0) Windows desktop app for testing Android devices over USB or Wi-Fi: a clickable live mirror of each device and its customer screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
+						'ad3-vyu is a free, open-source (Apache-2.0) and lightweight Windows desktop app, built with Rust and Tauri 2, for testing Android devices over USB or Wi-Fi. It is for Android developers, POS developers and QA testers who need several screens at once, and it is friendly to AI agents: a clickable live mirror of each device and its customer screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
 					details,
 					optionalLinks: [
 						{

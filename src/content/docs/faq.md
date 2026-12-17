@@ -11,6 +11,10 @@ Yes. ad3-vyu is free and open source under the Apache License 2.0, with no accou
 
 It gives every Android device and emulator you connect its own tab, with a live, clickable mirror of its screen, its customer screen, its logcat, its files and a terminal pointed at it. It also runs Maestro flows on devices and Playwright tests in desktop browsers.
 
+## Is ad3-vyu lightweight, and what is it built with?
+
+Yes. It's a native Windows app built with Rust and Tauri 2, with a React interface. It uses the WebView2 Runtime that Windows 11 already has instead of shipping its own browser, and it runs no background service of its own.
+
 ## Does it replace Android Studio?
 
 For day-to-day testing, it replaces Android Studio's Running Devices and Logcat windows. You still need the Android SDK platform-tools, and Android Studio to build and debug your code.
@@ -26,6 +30,14 @@ Not today. ad3-vyu is a Windows app, for Windows 10 and 11, 64-bit.
 ## Which devices does it work with?
 
 Android devices and emulators that adb can reach, over USB or Wi-Fi, with debugging on. It was built for POS terminals with a customer screen, and works with phones and tablets too.
+
+## Is it good for POS developers?
+
+Yes. ad3-vyu was built for POS terminals with a customer screen. It mirrors the main and customer screens side by side and records both in one video. No terminal at hand? [Create an emulator](/docs/emulators/) with a POS profile and a second display. See [Customer screens](/docs/customer-screen/).
+
+## Can I see multiple Android screens at once?
+
+Yes. [All devices](/docs/all-devices/) shows every connected device and emulator live on one board. You can move, resize and hide tiles, record the board as one MP4, and run the same Maestro flows on several devices at once.
 
 ## Does the device need to be rooted?
 
@@ -43,9 +55,9 @@ No. ad3-vyu has no account, no telemetry and no analytics. Its only internet req
 
 Yes. The Web tab runs a Playwright project's tests in Chromium, Chrome and Edge. Web tests in anti-detect browsers, starting with Camoufox, are coming next.
 
-## Can AI agents use ad3-vyu?
+## Is ad3-vyu friendly to AI agents?
 
-Agents can work next to it: a terminal that ad3-vyu opens for a device has `ANDROID_SERIAL` set and the SDK's adb first on `PATH`, and test runs are saved as files. There's no API or MCP server yet. See [the agents page](/agents/).
+Yes. Agents can work next to it: a terminal that ad3-vyu opens for a device has `ANDROID_SERIAL` set and the SDK's adb first on `PATH`, and test runs are saved as files. Every docs page is also available as Markdown, with an index at [/llms.txt](/llms.txt). There's no API or MCP server yet. See [the agents page](/agents/).
 
 ## Why does Windows warn me about the installer?
 

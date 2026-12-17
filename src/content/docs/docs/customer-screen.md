@@ -1,6 +1,6 @@
 ---
 title: Customer screens
-description: How ad3-vyu finds a device's second display, such as a POS terminal's customer screen, and mirrors it next to the main screen, view-only.
+description: For POS developers. See a terminal's customer screen (second display) live next to its main screen in ad3-vyu, record both, or use an emulator.
 ---
 
 Many POS terminals have a second display that faces the customer. ad3-vyu finds it and mirrors it next to the main screen, so you can check what the customer sees without walking round the counter.

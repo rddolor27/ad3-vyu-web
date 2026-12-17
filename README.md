@@ -35,13 +35,13 @@ Astro caches rendered docs in `node_modules/.astro/data-store.json` and doesn't 
 
 ## Environment
 
-| Variable                          | Default                       | Use                                                                         |
-| --------------------------------- | ----------------------------- | --------------------------------------------------------------------------- |
-| `SITE_URL`                        | `https://rddolor27.github.io` | The site's origin, for canonical URLs, the sitemap and Open Graph tags      |
-| `BASE_PATH`                       | `/ad3-vyu-web` on `github.io` | The path the site is served under; empty on any other host or on Cloudflare |
-| `GITHUB_TOKEN`                    | none                          | Optional token for the release lookup, against API rate limits              |
-| `PUBLIC_GOOGLE_SITE_VERIFICATION` | none                          | Google Search Console verification tag                                      |
-| `PUBLIC_BING_SITE_VERIFICATION`   | none                          | Bing Webmaster Tools verification tag                                       |
+| Variable                          | Default                                                               | Use                                                                         |
+| --------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `SITE_URL`                        | `https://rddolor27.github.io`, or `https://ad3-vyu.com` on Cloudflare | The site's origin, for canonical URLs, the sitemap and Open Graph tags      |
+| `BASE_PATH`                       | `/ad3-vyu-web` on `github.io`                                         | The path the site is served under; empty on any other host or on Cloudflare |
+| `GITHUB_TOKEN`                    | none                                                                  | Optional token for the release lookup, against API rate limits              |
+| `PUBLIC_GOOGLE_SITE_VERIFICATION` | none                                                                  | Google Search Console verification tag                                      |
+| `PUBLIC_BING_SITE_VERIFICATION`   | none                                                                  | Bing Webmaster Tools verification tag                                       |
 
 Without a published release, the download page says so and links to GitHub Releases and the build instructions.
 
@@ -69,7 +69,7 @@ Without a published release, the download page says so and links to GitHub Relea
 
 1. Set the **build command** to `pnpm build` and the **deploy command** to `npx wrangler deploy`.
 2. Keep the Worker's name the same as `name` in `wrangler.jsonc`.
-3. Add the build variable `SITE_URL` with the site's origin, such as `https://ad3-vyu-web.<your-subdomain>.workers.dev` or your custom domain. Leave `BASE_PATH` unset: Cloudflare serves the site from the root.
+3. Leave `SITE_URL` and `BASE_PATH` unset: Cloudflare builds use `https://ad3-vyu.com`, served from the root. To change the domain, edit the default in `astro.config.mjs`.
 
 Cloudflare only builds on a push, so the download page doesn't pick up a new app release until the next one.
 

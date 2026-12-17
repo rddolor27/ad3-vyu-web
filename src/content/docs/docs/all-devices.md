@@ -1,6 +1,6 @@
 ---
 title: All devices
-description: See every connected device and emulator as a tile on one board in ad3-vyu, arrange the tiles, record the board, and run flows on all of them.
+description: See multiple Android screens at once in ad3-vyu. Every device and emulator is a live tile on one board you can arrange, record and run flows on.
 ---
 
 The **All devices** tab shows every connected device and emulator as a tile on one board, each with its live screen and its customer screen when it has one.

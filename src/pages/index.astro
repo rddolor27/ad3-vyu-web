@@ -28,6 +28,7 @@ const spec = [
 		? [{ label: 'Installer', value: formatSize(installer.size) }]
 		: []),
 	{ label: 'Runs on', value: 'Windows 10 and 11' },
+	{ label: 'Built with', value: 'Rust and Tauri' },
 	{ label: 'License', value: 'Apache-2.0' },
 	{ label: 'Price', value: 'Free' },
 ]
@@ -93,8 +94,8 @@ const jsonLd = [
 ---
 
 <SiteLayout
-	title='ad3-vyu: Android screens, logcat and tests in one Windows app'
-	description='A free, open-source Windows app for Android testing: clickable mirrors of every device, logcat, files, emulators, Maestro flows and Playwright web tests.'
+	title='ad3-vyu: Android and POS multi-screen testing, agent friendly'
+	description='Lightweight, AI agent friendly Windows app built with Rust for Android and POS developers: multiple live device screens, logcat and tests in one window.'
 	path=''
 	jsonLd={jsonLd}
 	current='home'
@@ -122,10 +123,12 @@ const jsonLd = [
 				</h1>
 				<div class='hero-side' data-enter style='--d: 1'>
 					<p class='lede'>
-						ad3-vyu gives every Android device you connect its own
-						tab: a live screen you can click, its customer display
-						and its logcat. Maestro flows and Playwright web tests
-						run in the same window.
+						A lightweight, agent-friendly Windows app, built with
+						Rust, for Android and POS developers who need several
+						screens at once. Every device gets its own tab: a live
+						screen you can click, its customer display and its
+						logcat. Maestro flows and Playwright web tests run in
+						the same window.
 					</p>
 					<div class='actions'>
 						<a class='button primary' href={downloadHref}>
@@ -538,6 +541,39 @@ const jsonLd = [
 								Devices and Logcat. You still need the SDK
 								platform-tools, and Android Studio to build and
 								debug your code.
+							</dd>
+						</div>
+						<div>
+							<dt>Is it good for POS development?</dt>
+							<dd>
+								Yes. It mirrors a POS terminal's main and
+								customer screens side by side, and can create
+								POS emulators with a second display. See{' '}
+								<a href={withBase('docs/customer-screen/')}>
+									Customer screens
+								</a>
+								.
+							</dd>
+						</div>
+						<div>
+							<dt>Can I see several Android screens at once?</dt>
+							<dd>
+								Yes.{' '}
+								<a href={withBase('docs/all-devices/')}>
+									All devices
+								</a>{' '}
+								shows every connected device and emulator live
+								on one board.
+							</dd>
+						</div>
+						<div>
+							<dt>Can I use it with AI agents?</dt>
+							<dd>
+								Yes, side by side. You watch the device live
+								while an agent works on it through adb, in a
+								terminal already pointed at that device. Agents
+								can't control ad3-vyu itself yet. See{' '}
+								<a href={withBase('agents/')}>For AI agents</a>.
 							</dd>
 						</div>
 						<div>
