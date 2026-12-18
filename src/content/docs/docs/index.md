@@ -3,7 +3,7 @@ title: ad3-vyu documentation
 description: What ad3-vyu does, how it connects to your Android devices, and where to start.
 ---
 
-ad3-vyu is a Windows app for testing on many screens at once: Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators. Each device you connect gets its own tab with a live, clickable mirror of its screen, its second screen when it has one, and its logcat. The same window runs Maestro flows on devices and Playwright tests of web apps in desktop browsers.
+ad3-vyu is a Windows, macOS and Linux app for testing on many screens at once: Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators. Each device you connect gets its own tab with a live, clickable mirror of its screen, its second screen when it has one, and its logcat. The same window runs Maestro flows on devices and Playwright tests of web apps in desktop browsers.
 
 ## Start here
 

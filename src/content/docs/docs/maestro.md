@@ -37,7 +37,7 @@ The device's screen shows a banner, "Maestro is driving this device", and your c
 
 ## Results
 
-Each run lists its passed and failed flows, failure messages, screenshots and live output. **Run again** repeats it with the same flows and test data. **Files** opens the run's folder: the JUnit report, logs and screenshots, in `Downloads\ad3-vyu\runs`.
+Each run lists its passed and failed flows, failure messages, screenshots and live output. **Run again** repeats it with the same flows and test data. **Files** opens the run's folder: the JUnit report, logs and screenshots, in `Downloads/ad3-vyu/runs`.
 
 ## Maestro Studio
 
@@ -45,6 +45,6 @@ Each run lists its passed and failed flows, failure messages, screenshots and li
 
 ## If Maestro isn't found
 
-The panel says "Maestro isn't installed", with the install command and a **Copy** button. Install Maestro from Git Bash, then choose **Check again**. Maestro also needs Java 17 or newer: ad3-vyu uses `JAVA_HOME` or Android Studio's bundled runtime, and otherwise the `java` on `PATH`.
+The panel says "Maestro isn't installed", with the install command and a **Copy** button. Install Maestro from Git Bash on Windows or a terminal on macOS and Linux, then choose **Check again**. Maestro also needs Java 17 or newer: ad3-vyu uses `JAVA_HOME` or Android Studio's bundled runtime, and otherwise the `java` on `PATH`.
 
 To run the same flows on several devices at once, see [Run flows on every device](/docs/maestro-all-devices/).

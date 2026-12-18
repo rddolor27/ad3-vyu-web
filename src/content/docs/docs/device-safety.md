@@ -14,7 +14,7 @@ ad3-vyu is made for test devices that stay connected all day, next to Android St
 ## The adb server
 
 - **It never stops or restarts the adb server**, so Android Studio and other tools keep their connections.
-- **It uses only the SDK's adb**, found through `ANDROID_HOME`, `ANDROID_SDK_ROOT` or `%LOCALAPPDATA%\Android\Sdk`, and starts the server only when nothing is listening on `127.0.0.1:5037`.
+- **It uses only the SDK's adb**, found through `ANDROID_HOME`, `ANDROID_SDK_ROOT` or [Android Studio's default SDK folder](/docs/install/#requirements), and starts the server only when nothing is listening on `127.0.0.1:5037`.
 
 ## Logs and settings
 
