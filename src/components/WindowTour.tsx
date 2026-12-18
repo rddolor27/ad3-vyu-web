@@ -82,22 +82,24 @@ export const WindowTour = ({ shots, sizes }: WindowTourProps): JSX.Element => {
 			</div>
 			<div className='tour-frame'>
 				<div className='tour-titlebar' aria-hidden='true'>
-					<svg viewBox='0 0 512 512' width='16' height='16'>
-						<rect
-							width='512'
-							height='512'
-							rx='112'
-							fill='#111317'
-						/>
+					<svg viewBox='88 88 336 336' width='16' height='16'>
 						<rect
 							x='104'
 							y='104'
 							width='304'
 							height='304'
 							rx='56'
-							fill='none'
+							fill='#111317'
 							stroke='#f2f4f7'
 							strokeWidth='26'
+						/>
+						<rect
+							x='230'
+							y='132'
+							width='52'
+							height='12'
+							rx='6'
+							fill='#f2f4f7'
 						/>
 						{SQUARES.map(([x, y, fill]) => (
 							<rect
