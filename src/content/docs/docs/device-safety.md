@@ -1,14 +1,14 @@
 ---
 title: Device safety
-description: What ad3-vyu never does to a device or to the adb server, and why, including the wake key that puts some POS terminals to sleep.
+description: What ad3-vyu never does to a device or to the adb server, and why, including the wake key that puts some Android POS terminals to sleep.
 ---
 
-ad3-vyu was built for testing on POS terminals that sit on a counter all day, next to Android Studio. These rules hold in every version, with no setting to turn them off.
+ad3-vyu is made for test devices that stay connected all day, next to Android Studio. These rules hold in every version, with no setting to turn them off.
 
 ## Keys and displays
 
 - **It never sends the wake key** (`KEYCODE_WAKEUP`, 224). On some POS terminals, that key toggles the screen and puts an awake device to sleep. Mirroring tools that send it on every interaction make those screens go dark.
-- **It never switches the displays' power** with scrcpy's display-power message. On Android 10 to 13 that message switches every physical display, the customer screen included.
+- **It never switches the displays' power** with scrcpy's display-power message. On Android 10 to 13 that message switches every physical display, the second screen included.
 - **Power is never pressed blindly.** The Power button turns the screen off with the sleep key (`KEYCODE_SLEEP`). It sends the power key only after the device reports that it's asleep, so it can't turn off a screen it meant to wake.
 
 ## The adb server

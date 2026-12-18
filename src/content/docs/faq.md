@@ -9,7 +9,7 @@ Yes. ad3-vyu is open source under the Apache License 2.0.
 
 ## What does ad3-vyu do?
 
-It gives every Android device and emulator you connect its own tab, with a live, clickable mirror of its screen, its customer screen, its logcat, its files and a terminal pointed at it. It also runs Maestro flows on devices and Playwright tests in desktop browsers.
+It gives every Android device and emulator you connect its own tab, with a live, clickable mirror of its screen, its second screen, its logcat, its files and a terminal pointed at it. It also runs Maestro flows on devices and Playwright tests in desktop browsers.
 
 ## Is ad3-vyu lightweight, and what is it built with?
 
@@ -25,15 +25,15 @@ Yes. Both use the same adb server on `127.0.0.1:5037`, and ad3-vyu never stops o
 
 ## Does it run on macOS or Linux?
 
-Not today. It runs on Windows 10 and 11, 64-bit.
+Not yet. It runs on Windows 10 and 11, 64-bit. macOS and Linux versions are planned.
 
 ## Which devices does it work with?
 
-Android phones, tablets, POS terminals and emulators that adb can reach over USB or Wi-Fi, with debugging on.
+Any Android device that adb can reach over USB or Wi-Fi, with debugging on, and Android emulators: phones, tablets, point-of-sale (POS) terminals, kitchen displays, kiosks, signage players, smart scales and rugged handhelds. It doesn't work with iPhones or iPads.
 
-## Is it good for POS developers?
+## Can I test Android point-of-sale (POS) apps?
 
-Yes. ad3-vyu was built for POS terminals with a customer screen. It mirrors the main and customer screens side by side and records both in one video. Without a terminal, [create an emulator](/docs/emulators/) with a POS profile and a second display. See [Customer screens](/docs/customer-screen/).
+Yes. On a POS terminal with a customer display, ad3-vyu mirrors both screens side by side and records them in one video, and [All devices](/docs/all-devices/) puts the kitchen displays and kiosks it works with on the same board. Without a terminal, [create an emulator](/docs/emulators/) with a POS profile and a second display. See [Second screens](/docs/customer-screen/).
 
 ## Can I see multiple Android screens at once?
 
@@ -53,7 +53,7 @@ No. ad3-vyu has no account, no telemetry and no analytics. Its only internet req
 
 ## Can it test web apps?
 
-Yes. The Web tab runs a Playwright project's tests in Chromium, Chrome and Edge. Web tests in anti-detect browsers, starting with Camoufox, are coming next.
+Yes. The Web tab runs a Playwright project's tests in Chromium, Chrome and Edge, for web apps such as back offices, hotel front desks, ERPs and virtual terminals. Web tests in anti-detect browsers, starting with Camoufox, are coming next.
 
 ## Is ad3-vyu friendly to AI agents?
 

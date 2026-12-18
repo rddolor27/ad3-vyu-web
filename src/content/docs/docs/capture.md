@@ -1,6 +1,6 @@
 ---
 title: Screenshots and recordings
-description: Take screenshots and record MP4 videos of a device's screen, its customer screen, or the whole All devices board in ad3-vyu.
+description: Take screenshots and record MP4 videos of a device's screen, its second screen, or the whole All devices board in ad3-vyu.
 ---
 
 ## Screenshots
@@ -10,7 +10,7 @@ description: Take screenshots and record MP4 videos of a device's screen, its cu
 ## Recordings
 
 - **Record** in a device's toolbar records its screen to an MP4. Choose **Stop recording** to finish.
-- **Record both**, on a device with a [customer screen](/docs/customer-screen/), records the main and customer screens side by side in one video.
+- **Record both**, on a device with a [second screen](/docs/customer-screen/), records the main and second screens side by side in one video.
 - **Record grid** in [All devices](/docs/all-devices/) records every tile on the board as one video.
 
 ## Where they're saved

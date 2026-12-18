@@ -24,7 +24,7 @@ The status bar shows the memory used by the emulators started from ad3-vyu.
 - **System image**: the Android version the emulator runs. You can download one from here.
 - **Hardware profile**: Phone, Small phone, Tablet, POS terminal 15.6″, POS terminal 10.1″, Handheld POS, or Custom.
 - **Screen**: width and height in pixels, and density in dpi.
-- **Customer screen (second display)**, with its size, to test [customer screens](/docs/customer-screen/).
+- **Customer screen (second display)**, with its size, to test [second screens](/docs/customer-screen/).
 - **Advanced**: memory and storage.
 - **Start after creating**.
 

@@ -3,7 +3,7 @@ title: ad3-vyu documentation
 description: What ad3-vyu does, how it connects to your Android devices, and where to start.
 ---
 
-ad3-vyu is a Windows app for testing Android devices. Each device or emulator you connect gets its own tab with a live, clickable mirror of its screen, its customer screen when it has one, and its logcat. The same window runs Maestro flows on devices and Playwright tests in desktop browsers.
+ad3-vyu is a Windows app for testing on many screens at once: Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators. Each device you connect gets its own tab with a live, clickable mirror of its screen, its second screen when it has one, and its logcat. The same window runs Maestro flows on devices and Playwright tests of web apps in desktop browsers.
 
 ## Start here
 
@@ -13,7 +13,7 @@ ad3-vyu is a Windows app for testing Android devices. Each device or emulator yo
 
 ## What's in the window
 
-- **A tab per device**, with its [live screen](/docs/mirror/), its [customer screen](/docs/customer-screen/), its [files](/docs/files/) and its device info. Under the screen are [Logcat](/docs/logcat/), a [Terminal](/docs/terminal/) and [Tests](/docs/maestro/).
+- **A tab per device**, with its [live screen](/docs/mirror/), its [second screen](/docs/customer-screen/), its [files](/docs/files/) and its device info. Under the screen are [Logcat](/docs/logcat/), a [Terminal](/docs/terminal/) and [Tests](/docs/maestro/).
 - **[All devices](/docs/all-devices/)**: every device as a tile on one board.
 - **Web**: [Playwright tests](/docs/web-tests/) in desktop browsers.
 - **[Emulators](/docs/emulators/)**: create, start and manage Android emulators and the system images they run on.
