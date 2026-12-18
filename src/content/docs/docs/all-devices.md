@@ -15,7 +15,7 @@ The **All devices** tab shows every connected device and emulator as a tile on o
 
 ## Record the board
 
-**Record grid** records all the tiles as one MP4. The file is saved in `Downloads\ad3-vyu`; **Show in folder** opens it in File Explorer.
+**Record grid** records all the tiles as one MP4. The file is saved in `Downloads/ad3-vyu`; **Show in folder** opens its folder.
 
 ## Run flows on every device
 

@@ -23,7 +23,7 @@ The **Web** tab runs a [Playwright](https://playwright.dev) project's tests in d
 Each run shows its status, its passed and failed counts and how long it took, with:
 
 - **Report**: serves Playwright's HTML report and opens it in your browser.
-- **Files**: the run's folder, with the JUnit report, logs and screenshots, in `Downloads\ad3-vyu\runs`.
+- **Files**: the run's folder, with the JUnit report, logs and screenshots, in `Downloads/ad3-vyu/runs`.
 - **Run again**: repeats the run with the same choices.
 
 ## Record a test

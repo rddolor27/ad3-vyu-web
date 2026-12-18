@@ -17,7 +17,7 @@ description: Take screenshots and record MP4 videos of a device's screen, its se
 
 | What                                   | Folder                              |
 | -------------------------------------- | ----------------------------------- |
-| Screenshots and recordings of a device | `Downloads\ad3-vyu\<device serial>` |
-| Recordings of the All devices board    | `Downloads\ad3-vyu`                 |
+| Screenshots and recordings of a device | `Downloads/ad3-vyu/<device serial>` |
+| Recordings of the All devices board    | `Downloads/ad3-vyu`                 |
 
-In a folder name, characters Windows doesn't allow in file names are replaced with `_`. **Show in folder** opens the file in File Explorer.
+In a folder name, characters Windows doesn't allow in file names are replaced with `_`. **Show in folder** selects the file in File Explorer on Windows and in Finder on macOS; on Linux, it opens the folder in your file manager.
