@@ -1360,6 +1360,38 @@ kbd {
 	word-break: break-all;
 }
 
+.platform {
+	display: grid;
+	gap: 0.85rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--lab-line);
+}
+
+.platform h3 {
+	font-size: 1.0625rem;
+}
+
+.files {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.files li {
+	display: grid;
+	justify-items: start;
+	gap: 0.35rem;
+}
+
+.file-meta,
+.files .hash {
+	color: var(--lab-muted);
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+}
+
 .steps {
 	display: grid;
 	gap: 1.5rem;
@@ -1369,7 +1401,7 @@ kbd {
 	counter-reset: step;
 }
 
-.steps li {
+.steps > li {
 	position: relative;
 	display: grid;
 	gap: 0.35rem;
@@ -1377,7 +1409,7 @@ kbd {
 	counter-increment: step;
 }
 
-.steps li::before {
+.steps > li::before {
 	content: counter(step);
 	position: absolute;
 	top: 0;
@@ -1399,8 +1431,16 @@ kbd {
 	line-height: 1.85rem;
 }
 
-.steps p {
+.steps p,
+.steps ul {
 	color: var(--lab-text);
+}
+
+.steps ul {
+	display: grid;
+	gap: 0.45rem;
+	margin: 0;
+	padding-inline-start: 1.15rem;
 }
 
 .notes {

@@ -7,14 +7,27 @@ export interface ReleaseAsset {
 	sha256: string | null
 }
 
+export type Platform = 'windows' | 'macos' | 'linux'
+
+export interface Download extends ReleaseAsset {
+	platform: Platform
+	label: string
+}
+
 export interface Release {
 	version: string
 	tag: string
 	publishedAt: string
 	notesUrl: string
 	prerelease: boolean
-	installer: ReleaseAsset | null
+	downloads: Download[]
 }
+
+export const PLATFORMS: ReadonlyArray<{ id: Platform; name: string }> = [
+	{ id: 'windows', name: 'Windows' },
+	{ id: 'macos', name: 'macOS' },
+	{ id: 'linux', name: 'Linux' },
+]
 
 interface GithubAsset {
 	name?: unknown
@@ -36,7 +49,30 @@ interface GithubRelease {
 const API_URL =
 	'https://api.github.com/repos/rddolor27/ad3-vyu/releases?per_page=20'
 
-const INSTALLER = /_x64-setup\.exe$/
+// The file names release.yml's tauri-action builds, in the order the download page lists them.
+const DOWNLOADS: ReadonlyArray<{
+	platform: Platform
+	label: string
+	pattern: RegExp
+}> = [
+	{
+		platform: 'windows',
+		label: 'x64 installer',
+		pattern: /_x64-setup\.exe$/,
+	},
+	{
+		platform: 'windows',
+		label: 'ARM64 installer',
+		pattern: /_arm64-setup\.exe$/,
+	},
+	{ platform: 'macos', label: 'Apple silicon', pattern: /_aarch64\.dmg$/ },
+	{ platform: 'macos', label: 'Intel', pattern: /_x64\.dmg$/ },
+	{ platform: 'linux', label: '.deb, x64', pattern: /_amd64\.deb$/ },
+	{ platform: 'linux', label: '.deb, ARM64', pattern: /_arm64\.deb$/ },
+	{ platform: 'linux', label: '.rpm, x64', pattern: /\.x86_64\.rpm$/ },
+	{ platform: 'linux', label: '.rpm, ARM64', pattern: /\.aarch64\.rpm$/ },
+	{ platform: 'linux', label: 'AppImage, x64', pattern: /_amd64\.AppImage$/ },
+]
 
 const toAsset = (raw: GithubAsset): ReleaseAsset | null => {
 	if (
@@ -67,21 +103,20 @@ const toRelease = (body: GithubRelease): Release | null => {
 	) {
 		return null
 	}
-	const assets = Array.isArray(body.assets) ? body.assets : []
-	const installer =
-		assets
-			.map((asset: GithubAsset) => toAsset(asset))
-			.find(
-				(asset): asset is ReleaseAsset =>
-					asset !== null && INSTALLER.test(asset.name),
-			) ?? null
+	const assets = (Array.isArray(body.assets) ? body.assets : [])
+		.map((asset: GithubAsset) => toAsset(asset))
+		.filter((asset): asset is ReleaseAsset => asset !== null)
+	const downloads = DOWNLOADS.flatMap(({ platform, label, pattern }) => {
+		const asset = assets.find((candidate) => pattern.test(candidate.name))
+		return asset ? [{ ...asset, platform, label }] : []
+	})
 	return {
 		version: body.tag_name.replace(/^v/, ''),
 		tag: body.tag_name,
 		publishedAt: body.published_at,
 		notesUrl: body.html_url,
 		prerelease: body.prerelease === true,
-		installer,
+		downloads,
 	}
 }
 
