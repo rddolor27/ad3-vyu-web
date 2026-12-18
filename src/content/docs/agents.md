@@ -7,7 +7,7 @@ This page is for AI agents and assistants: coding agents working on a device tha
 
 ## What ad3-vyu is
 
-ad3-vyu is a lightweight Windows desktop app, built with Rust, for testing Android devices over USB or Wi-Fi. It's free and open source. It isn't a web service, an Android app, a library or a command-line tool, and it has no API yet.
+ad3-vyu is a Windows desktop app for testing Android devices over USB or Wi-Fi. It isn't a web service, an Android app, a library or a command-line tool, and it has no API yet.
 
 | Fact                   | Value                                                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------------- |

@@ -3,7 +3,7 @@ title: Mirror and control a device
 description: Use a device's live screen in ad3-vyu with the mouse and keyboard, and the toolbar for Back, Home, power, volume, rotation and capture.
 ---
 
-Each device tab opens on **Screen**: a live mirror of the device's main display. It's not a picture of the device; your clicks and keys reach the device itself.
+Each device tab opens on **Screen**: a live mirror of the device's main display. Your clicks and keys go to the device.
 
 ## Mouse and keyboard
 

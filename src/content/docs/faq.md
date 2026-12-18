@@ -5,7 +5,7 @@ description: Answers about ad3-vyu, from price, platforms and Android Studio to 
 
 ## Is ad3-vyu free?
 
-Yes. ad3-vyu is free and open source under the Apache License 2.0, with no account to create.
+Yes. ad3-vyu is open source under the Apache License 2.0.
 
 ## What does ad3-vyu do?
 
@@ -17,7 +17,7 @@ Yes. It's a native Windows app built with Rust and Tauri 2, with a React interfa
 
 ## Does it replace Android Studio?
 
-For day-to-day testing, it replaces Android Studio's Running Devices and Logcat windows. You still need the Android SDK platform-tools, and Android Studio to build and debug your code.
+For day-to-day testing, it replaces Android Studio's Running Devices and Logcat windows. You still need the Android SDK platform-tools, and Android Studio to build and debug.
 
 ## Can Android Studio stay open while ad3-vyu runs?
 
@@ -25,15 +25,15 @@ Yes. Both use the same adb server on `127.0.0.1:5037`, and ad3-vyu never stops o
 
 ## Does it run on macOS or Linux?
 
-Not today. ad3-vyu is a Windows app, for Windows 10 and 11, 64-bit.
+Not today. It runs on Windows 10 and 11, 64-bit.
 
 ## Which devices does it work with?
 
-Android devices and emulators that adb can reach, over USB or Wi-Fi, with debugging on. It was built for POS terminals with a customer screen, and works with phones and tablets too.
+Android phones, tablets, POS terminals and emulators that adb can reach over USB or Wi-Fi, with debugging on.
 
 ## Is it good for POS developers?
 
-Yes. ad3-vyu was built for POS terminals with a customer screen. It mirrors the main and customer screens side by side and records both in one video. No terminal at hand? [Create an emulator](/docs/emulators/) with a POS profile and a second display. See [Customer screens](/docs/customer-screen/).
+Yes. ad3-vyu was built for POS terminals with a customer screen. It mirrors the main and customer screens side by side and records both in one video. Without a terminal, [create an emulator](/docs/emulators/) with a POS profile and a second display. See [Customer screens](/docs/customer-screen/).
 
 ## Can I see multiple Android screens at once?
 

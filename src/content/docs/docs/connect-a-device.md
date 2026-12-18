@@ -31,6 +31,6 @@ The square next to a device's name shows its state: green when it's online, ambe
 
 ## When a USB link drops
 
-USB links drop now and then, more often through hubs. ad3-vyu treats a drop as temporary: when the device comes back, its screen and logcat reconnect on their own.
+When the device comes back, its screen and logcat reconnect on their own. Links drop more often through USB hubs.
 
 More fixes are in [Troubleshooting](/docs/troubleshooting/).

@@ -5,7 +5,7 @@ description: Take screenshots and record MP4 videos of a device's screen, its cu
 
 ## Screenshots
 
-**Screenshot** in a device's toolbar saves the screen as a PNG and copies it to the clipboard, ready to paste into a bug report or a chat.
+**Screenshot** in a device's toolbar saves the screen as a PNG and copies it to the clipboard.
 
 ## Recordings
 

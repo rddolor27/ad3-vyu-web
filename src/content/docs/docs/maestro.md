@@ -7,7 +7,7 @@ description: Run Maestro flows on a device from ad3-vyu's Tests panel, with test
 
 ## Choose the flows
 
-1. Choose **Choose flows folder…** and pick a folder of Maestro flows: YAML files with an `appId` line. If the folder has a `.maestro` folder inside, that one is used.
+1. Pick a folder of Maestro flows with **Choose flows folder…**: YAML files with an `appId` line. If the folder has a `.maestro` folder inside, that one is used.
 2. Check the flows to run. With none checked, **Run all** runs every flow.
 
 **Change…** picks another folder, and the refresh button reads the folder again.
@@ -27,11 +27,11 @@ Before a run, ad3-vyu reads the flows and lists warnings for steps that:
 - mock the device's location, or
 - clear another app's data.
 
-The run still starts; the warnings show with it, so you can check them.
+The warnings show with the run; they don't stop it.
 
 ## While Maestro drives the device
 
-The device's screen shows a banner, "Maestro is driving this device", and your clicks on the screen are blocked so they don't disturb the run. **Allow my clicks** lets them through; **Block my clicks** stops them again.
+The device's screen shows a banner, "Maestro is driving this device", and your clicks on the screen are blocked. **Allow my clicks** lets them through; **Block my clicks** stops them again.
 
 [Logcat](/docs/logcat/) marks where the run starts and ends.
 

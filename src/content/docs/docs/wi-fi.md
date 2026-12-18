@@ -18,7 +18,7 @@ If the panel says "Network search is off in adb", adb's discovery isn't availabl
 
 ## Pair with a code
 
-Android 11 and later can connect over Wi-Fi without a cable, through Wireless debugging.
+Wireless debugging needs Android 11 or later.
 
 1. On the device, open **Developer options › Wireless debugging**, turn it on, and choose **Pair device with pairing code**.
 2. In ad3-vyu, choose **Pair** next to the device and enter the 6-digit code.

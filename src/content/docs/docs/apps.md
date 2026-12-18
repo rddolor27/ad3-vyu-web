@@ -9,7 +9,7 @@ Drop an `.apk` file on a device's screen, or choose **Install APK…** in the ap
 
 ## Choose your app
 
-**Choose app**, in the device header, opens the app menu. Pick the app you're testing in **Choose your app**: the list shows the apps installed on the device. **Change app…** picks another one.
+**Choose app**, in the device header, opens the app menu. Pick the app you're testing under **Choose your app**. **Change app…** picks another one.
 
 The app you choose is the one these work on:
 

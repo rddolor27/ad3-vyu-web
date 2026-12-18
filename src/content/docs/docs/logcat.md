@@ -3,7 +3,7 @@ title: Logcat
 description: Read a device's live log in ad3-vyu, filtered by level, tag, text, regular expression or app, without clearing the device's own log.
 ---
 
-**Logcat** is the first tab under a device's screen. It streams the device's log live, one panel per device.
+**Logcat** is the first tab under a device's screen. It streams the device's log live.
 
 ## Filters
 

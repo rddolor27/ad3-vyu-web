@@ -14,7 +14,7 @@ The **Web** tab runs a [Playwright](https://playwright.dev) project's tests in d
 - **Browsers**: the projects in `playwright.config`. Chrome and Edge show here once the config has projects with `channel: 'chrome'` or `channel: 'msedge'`.
 - **Spec files**: check the files to run. None checked runs them all.
 - **Filter tests**: a test title or a regular expression, such as `login`.
-- **Show the browser windows**: runs the browsers with their windows visible.
+- **Show the browser windows**: runs the browsers headed instead of headless.
 
 **Run on N browsers** starts one run per browser, side by side. **Stop** ends the runs started together.
 
@@ -36,4 +36,4 @@ Under **Record a test**, enter the address to record on, pick a browser, and cho
 
 ## Coming next
 
-Web tests in anti-detect browsers, starting with [Camoufox](https://camoufox.com), a Firefox build that controls its browser fingerprint. It isn't in ad3-vyu yet.
+Web tests in anti-detect browsers, starting with [Camoufox](https://camoufox.com), a Firefox build that controls its browser fingerprint.

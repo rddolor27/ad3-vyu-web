@@ -3,7 +3,7 @@ title: ad3-vyu documentation
 description: What ad3-vyu does, how it connects to your Android devices, and where to start.
 ---
 
-ad3-vyu is a free, open-source Windows app for testing Android devices. Each device or emulator you connect gets its own tab with a live, clickable mirror of its screen, its customer screen when it has one, and its logcat. The same window runs Maestro flows on devices and Playwright tests in desktop browsers.
+ad3-vyu is a Windows app for testing Android devices. Each device or emulator you connect gets its own tab with a live, clickable mirror of its screen, its customer screen when it has one, and its logcat. The same window runs Maestro flows on devices and Playwright tests in desktop browsers.
 
 ## Start here
 

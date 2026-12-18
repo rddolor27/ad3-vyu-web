@@ -13,11 +13,10 @@ description: Requirements, download, first run, updates and uninstalling ad3-vyu
 
 1. Download `ad3-vyu_<version>_x64-setup.exe` from the [download page](/download/) or from [Releases on GitHub](https://github.com/rddolor27/ad3-vyu/releases).
 2. Run it. The installer isn't code-signed, so Windows SmartScreen may show "Windows protected your PC". Choose **More info**, then **Run anyway**.
-3. Start ad3-vyu from the Start menu.
 
 ## First run
 
-ad3-vyu looks for the adb server on `127.0.0.1:5037`. If Android Studio or another tool already runs it, ad3-vyu uses that server. If nothing is listening, ad3-vyu starts it with the SDK's adb.
+ad3-vyu uses the adb server on `127.0.0.1:5037` if Android Studio or another tool already runs it. If nothing is listening, ad3-vyu starts it with the SDK's adb.
 
 Then [connect a device](/docs/connect-a-device/) or [start an emulator](/docs/emulators/). Each one opens as a tab.
 
@@ -45,7 +44,7 @@ A build from before the app was renamed (ad3.vyu or tri.scrnz) installs as a sep
 
 ## Uninstall
 
-Use **Installed apps** in Windows Settings (**Apps & features** on Windows 10). Screenshots, recordings and test runs in `Downloads\ad3-vyu` are left for you to keep or delete. [Files and folders](/docs/files-and-folders/) lists everything ad3-vyu writes.
+Uninstall it from **Installed apps** in Windows Settings. Screenshots, recordings and test runs in `Downloads\ad3-vyu` stay. [Files and folders](/docs/files-and-folders/) lists everything ad3-vyu writes.
 
 ## Build from source
 
