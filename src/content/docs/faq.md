@@ -13,7 +13,7 @@ It gives every Android device and emulator you connect its own tab, with a live,
 
 ## Is ad3-vyu lightweight, and what is it built with?
 
-Yes. It's a native Windows app built with Rust and Tauri 2, with a React interface. It uses the WebView2 Runtime that Windows 11 already has instead of shipping its own browser, and it runs no background service of its own.
+Yes. It's a native desktop app built with Rust and Tauri 2, with a React interface. It uses the system's web view (WebView2 on Windows, WebKit on macOS and Linux) instead of shipping its own browser, and it runs no background service of its own.
 
 ## Does it replace Android Studio?
 
@@ -25,7 +25,7 @@ Yes. Both use the same adb server on `127.0.0.1:5037`, and ad3-vyu never stops o
 
 ## Does it run on macOS or Linux?
 
-Not yet. It runs on Windows 10 and 11, 64-bit. macOS and Linux versions are planned.
+Yes. It runs on Windows 10 and 11, on Macs with Apple silicon or Intel, and on 64-bit Linux, with .deb, .rpm and AppImage packages. See the [download page](/download/).
 
 ## Which devices does it work with?
 
@@ -59,10 +59,14 @@ Yes. The Web tab runs a Playwright project's tests in Chromium, Chrome and Edge,
 
 Yes. Agents can work next to it: a terminal that ad3-vyu opens for a device has `ANDROID_SERIAL` set and the SDK's adb first on `PATH`, and test runs are saved as files. Every docs page is also available as Markdown, with an index at [/llms.txt](/llms.txt). There's no API or MCP server yet. See [the agents page](/agents/).
 
-## Why does Windows warn me about the installer?
+## Why does Windows or macOS warn me about the installer?
 
-The installer isn't code-signed yet, so SmartScreen may ask you to confirm: choose More info, then Run anyway. You can check the installer's SHA-256 on the [download page](/download/).
+The builds aren't code-signed yet. On Windows, SmartScreen may ask you to confirm: choose More info, then Run anyway. If macOS won't open the app, run `xattr -dr com.apple.quarantine /Applications/ad3-vyu.app` once. You can check each file's SHA-256 on the [download page](/download/).
 
 ## How do I report a bug or ask for a feature?
 
-Open an issue on [GitHub](https://github.com/rddolor27/ad3-vyu/issues). For a bug, attach the log file: `%LOCALAPPDATA%\io.github.rddolor27.ad3-vyu\logs\ad3-vyu.log`.
+Open an issue on [GitHub](https://github.com/rddolor27/ad3-vyu/issues). For a bug, attach the log file, `ad3-vyu.log`:
+
+- Windows: `%LOCALAPPDATA%\io.github.rddolor27.ad3-vyu\logs\`
+- macOS: `~/Library/Logs/io.github.rddolor27.ad3-vyu/`
+- Linux: `~/.local/share/io.github.rddolor27.ad3-vyu/logs/`
