@@ -3,7 +3,7 @@ title: Connect over Wi-Fi
 description: Pair a device with a code, connect by address, or switch a USB device to Wi-Fi in ad3-vyu.
 ---
 
-The Wi-Fi button in the tab bar ("Find and connect devices over Wi-Fi") opens **Wi-Fi devices**: the devices adb finds on your network, and three ways to connect one. The PC and the device must be on the same network.
+The Wi-Fi button in the tab bar ("Find and connect devices over Wi-Fi") opens **Wi-Fi devices**: the devices adb finds on your network, and three ways to connect one. The computer and the device must be on the same network.
 
 ## Devices on your network
 
@@ -14,7 +14,7 @@ ad3-vyu lists what adb's network discovery finds: devices with Wireless debuggin
 - **Open** for a connected device, to go to its tab.
 - **Disconnect** for a device connected by address.
 
-If the panel says "Network search is off in adb", adb's discovery isn't available on this PC. Connect by address instead.
+If the panel says "Network search is off in adb", adb's discovery isn't available on this computer. Connect by address instead.
 
 ## Pair with a code
 
@@ -28,7 +28,7 @@ When pairing works, ad3-vyu says "Paired and connected." and opens the device's 
 
 ## Connect by address
 
-Under **Connect by address**, enter the device's IP address and port, such as `192.168.1.20:5555`, and choose **Connect**. If ad3-vyu says the device didn't accept this PC, allow debugging in the prompt on the device's screen, or pair it with a code first if it uses Wireless debugging.
+Under **Connect by address**, enter the device's IP address and port, such as `192.168.1.20:5555`, and choose **Connect**. If ad3-vyu says the device didn't accept this computer, allow debugging in the prompt on the device's screen, or pair it with a code first if it uses Wireless debugging.
 
 ## Switch a USB device to Wi-Fi
 
