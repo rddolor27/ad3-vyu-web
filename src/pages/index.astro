@@ -96,8 +96,8 @@ const jsonLd = [
 ---
 
 <SiteLayout
-	title='ad3-vyu: Android and POS multi-screen testing, agent friendly'
-	description='Lightweight, AI agent friendly Windows app built with Rust for Android and POS developers: multiple live device screens, logcat and tests in one window.'
+	title='ad3-vyu: fast multi-screen testing for Android and the web'
+	description='Lightweight, AI agent friendly Windows app for testing on many screens at once: Android phones, tablets, POS terminals, kiosks, emulators and web apps.'
 	path=''
 	jsonLd={jsonLd}
 	current='home'
@@ -121,11 +121,12 @@ const jsonLd = [
 				</h1>
 				<div class='hero-side' data-enter style='--d: 1'>
 					<p class='lede'>
-						For Android and POS developers who work with several
-						screens at once. Every device gets its own tab: a live
-						screen you can click, its customer display and its
-						logcat. Maestro flows and Playwright tests run in the
-						same window.
+						For developers and testers who work on many screens at
+						once: phones, tablets, Android point-of-sale (POS)
+						terminals, kiosks and emulators. Every device gets its
+						own tab with a live screen you can click, its second
+						screen and its logcat. Maestro flows and Playwright
+						tests run in the same window.
 					</p>
 					<div class='actions'>
 						<a class='button primary' href={downloadHref}>
@@ -168,7 +169,7 @@ const jsonLd = [
 					<p>
 						Click to tap, drag to swipe, and type straight into the
 						app. The toolbar has Back, Home, Recent apps, power,
-						volume and rotation, and a customer screen shows next to
+						volume and rotation, and a second screen shows next to
 						the main one, view-only.
 					</p>
 				</div>
@@ -192,7 +193,7 @@ const jsonLd = [
 					<li>
 						<strong>Screenshots</strong> are saved and copied to the
 						clipboard. <strong>Recordings</strong> are MP4, of one
-						screen or of the main and customer screens side by side.
+						screen or of the main and second screens side by side.
 					</li>
 				</ul>
 			</div>
@@ -314,9 +315,54 @@ const jsonLd = [
 		</div>
 	</section>
 
+	<section class='module' data-hue='blue' aria-labelledby='uses'>
+		<div class='wrap frame ruled'>
+			<Strip index='04' name='Uses' />
+			<div class='pad pillar-copy'>
+				<div>
+					<h2 id='uses'>
+						<DotTitle text='Made for testing on many screens' />
+					</h2>
+					<p>
+						Any Android device that adb can reach gets its own tab,
+						whatever it was built for.
+					</p>
+				</div>
+				<ul class='ticks'>
+					<li>
+						<strong>Point-of-sale (POS) terminals</strong> and their
+						customer displays.
+					</li>
+					<li>
+						<strong>Kitchen displays and smart scales</strong> on
+						one board with the POS terminal they work with.
+					</li>
+					<li>
+						<strong>
+							Kiosks, digital signage and queue screens
+						</strong>
+						, such as self-order kiosks and order-pickup boards.
+					</li>
+					<li>
+						<strong>Rugged handhelds and barcode scanners</strong>{' '}
+						for warehouse picking and stock counts.
+					</li>
+					<li>
+						<strong>Phones and tablets</strong> in several sizes at
+						once, real or emulated.
+					</li>
+					<li>
+						<strong>Web apps</strong> in desktop browsers: back
+						offices, hotel front desks, ERPs and virtual terminals.
+					</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
 	<section class='module' data-hue='blue' aria-labelledby='more'>
 		<div class='wrap frame ruled'>
-			<Strip index='04' name='Toolbox' />
+			<Strip index='05' name='Toolbox' />
 			<div class='pad band-head'>
 				<h2 id='more'>
 					<DotTitle text='Also in the window' />
@@ -325,19 +371,18 @@ const jsonLd = [
 			<ul class='features'>
 				<li>
 					<div class='feature-top'>
-						<span>04.1</span>
+						<span>05.1</span>
 						<Icon name='phone' />
 					</div>
 					<h3>Emulators, without their windows</h3>
 					<p>
 						Create phone, tablet and POS terminal emulators, with an
-						optional customer screen. They open as tabs, like
-						devices.
+						optional second screen. They open as tabs, like devices.
 					</p>
 				</li>
 				<li>
 					<div class='feature-top'>
-						<span>04.2</span>
+						<span>05.2</span>
 						<Icon name='download' />
 					</div>
 					<h3>System images</h3>
@@ -348,7 +393,7 @@ const jsonLd = [
 				</li>
 				<li>
 					<div class='feature-top'>
-						<span>04.3</span>
+						<span>05.3</span>
 						<Icon name='wifi' />
 					</div>
 					<h3>Wi-Fi</h3>
@@ -360,7 +405,7 @@ const jsonLd = [
 				</li>
 				<li>
 					<div class='feature-top'>
-						<span>04.4</span>
+						<span>05.4</span>
 						<Icon name='keyboard' />
 					</div>
 					<h3>Keyboard shortcuts</h3>
@@ -374,7 +419,7 @@ const jsonLd = [
 				</li>
 				<li>
 					<div class='feature-top'>
-						<span>04.5</span>
+						<span>05.5</span>
 						<Icon name='folder' />
 					</div>
 					<h3>Everything lands in Downloads</h3>
@@ -386,10 +431,10 @@ const jsonLd = [
 				</li>
 				<li>
 					<div class='feature-top'>
-						<span>04.6</span>
+						<span>05.6</span>
 						<Icon name='power' />
 					</div>
-					<h3>Careful with POS hardware</h3>
+					<h3>Careful with your devices</h3>
 					<p>
 						It never sends the wake key that puts some POS terminals
 						to sleep, presses Power only when the device reports
@@ -403,7 +448,7 @@ const jsonLd = [
 
 	<section class='module' data-hue='blue' aria-labelledby='how'>
 		<div class='wrap frame ruled'>
-			<Strip index='05' name='Connection' />
+			<Strip index='06' name='Connection' />
 			<div class='pad band-head'>
 				<h2 id='how'>Works with the adb you already run</h2>
 				<p>
@@ -455,7 +500,7 @@ const jsonLd = [
 		aria-label='Requirements and questions'
 	>
 		<div class='wrap frame ruled'>
-			<Strip index='06' name='Requirements' />
+			<Strip index='07' name='Requirements' />
 			<div class='split'>
 				<div class='pad'>
 					<h2 id='needs'>What you need</h2>
@@ -513,7 +558,9 @@ const jsonLd = [
 						</div>
 						<div>
 							<dt>Does it run on macOS or Linux?</dt>
-							<dd>Not today. It runs on Windows 10 and 11.</dd>
+							<dd>
+								Not yet. macOS and Linux versions are planned.
+							</dd>
 						</div>
 						<div>
 							<dt>Does it send my data anywhere?</dt>
@@ -537,7 +584,7 @@ const jsonLd = [
 		aria-labelledby='closing-title'
 	>
 		<div class='wrap frame ruled'>
-			<Strip index='07' name='Download' />
+			<Strip index='08' name='Download' />
 			<div class='pad closing-grid'>
 				<BrandMark class='closing-mark' />
 				<div>
