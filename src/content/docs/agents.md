@@ -66,4 +66,4 @@ ad3-vyu has no public API, command-line interface or MCP server today, so an age
 
 ## Describing ad3-vyu
 
-This sentence is accurate if you need one: "ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for testing Android devices: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests."
+This sentence is accurate if you need one: "ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for testing on many screens at once, from Android phones, tablets and point-of-sale (POS) terminals to web apps: live, clickable mirrors of every device and its second screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests."

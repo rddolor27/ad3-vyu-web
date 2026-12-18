@@ -4,7 +4,7 @@ export const PRODUCT_PHRASE =
 	'an Android device viewer and test runner for Windows'
 
 export const DESCRIPTION =
-	'ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for Android developers, POS developers and QA testers who work with several screens at once, and friendly to AI agents: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.'
+	'ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for developers and QA testers who test on many screens at once: Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators, plus web apps in desktop browsers. Every device gets a live, clickable mirror with its second screen, logcat, files and a terminal, and the same window runs Maestro flows and Playwright tests. It is friendly to AI agents.'
 
 export const REPO_URL = 'https://github.com/rddolor27/ad3-vyu'
 export const RELEASES_URL = `${REPO_URL}/releases`

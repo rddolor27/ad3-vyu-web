@@ -96,7 +96,7 @@ Every documentation page is also available as Markdown at the same address with 
 - [Install](${page('docs/install.md')}): requirements, download, first run
 - [Connect a device](${page('docs/connect-a-device.md')}): USB debugging and device states
 - [Mirror and control a device](${page('docs/mirror.md')})
-- [Customer screens](${page('docs/customer-screen.md')}): second (presentation) displays, view-only
+- [Second screens](${page('docs/customer-screen.md')}): second (presentation) displays, such as a POS terminal's customer display, view-only
 - [All devices](${page('docs/all-devices.md')}): every device as a tile on one board
 - [Logcat](${page('docs/logcat.md')})
 - [Terminal linked to a device](${page('docs/terminal.md')}): \`ANDROID_SERIAL\` and the SDK's adb on \`PATH\`
@@ -137,7 +137,7 @@ export default defineConfig({
 		starlight({
 			title: 'ad3-vyu',
 			description:
-				'ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for Android developers, POS developers and QA testers who work with several screens at once, and friendly to AI agents: live, clickable mirrors of every device and its customer screen, logcat, files, terminals and emulators, plus Maestro flows and Playwright web tests.',
+				'ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for developers and QA testers who test on many screens at once: Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators, plus web apps in desktop browsers. Every device gets a live, clickable mirror with its second screen, logcat, files and a terminal, and the same window runs Maestro flows and Playwright tests. It is friendly to AI agents.',
 			logo: {
 				dark: './src/assets/brand/lockup-on-dark.svg',
 				light: './src/assets/brand/lockup-on-light.svg',
@@ -214,7 +214,7 @@ export default defineConfig({
 				starlightLlmsTxt({
 					projectName: 'ad3-vyu',
 					description:
-						'ad3-vyu is a free, open-source (Apache-2.0) and lightweight Windows desktop app, built with Rust and Tauri 2, for testing Android devices over USB or Wi-Fi. It is for Android developers, POS developers and QA testers who need several screens at once, and it is friendly to AI agents: a clickable live mirror of each device and its customer screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
+						'ad3-vyu is a free, open-source (Apache-2.0) and lightweight Windows desktop app, built with Rust and Tauri 2, for testing on many screens at once. It works with any Android device that adb reaches over USB or Wi-Fi, such as phones, tablets, point-of-sale (POS) terminals and their customer displays, kitchen displays, kiosks, signage players, rugged handhelds and emulators, and it tests web apps in desktop browsers. It is for app developers and QA testers, and it is friendly to AI agents: a clickable live mirror of each device and its second screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
 					details,
 					optionalLinks: [
 						{
