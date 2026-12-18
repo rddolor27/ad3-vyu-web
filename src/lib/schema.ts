@@ -34,7 +34,7 @@ export const softwareSchema = (
 	name: SITE_NAME,
 	alternateName: ['ad3.vyu', 'ad3 vyu', 'ad3vyu'],
 	description:
-		'Lightweight multi-screen testing app for Windows, built with Rust: live, clickable mirrors of Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators, each with its second screen, logcat, files and terminal, plus Maestro flows on devices and Playwright tests of web apps. Friendly to AI agents.',
+		'Lightweight multi-screen testing app for Windows, macOS and Linux, built with Rust: live, clickable mirrors of Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators, each with its second screen, logcat, files and terminal, plus Maestro flows on devices and Playwright tests of web apps. Friendly to AI agents.',
 	applicationCategory: 'DeveloperApplication',
 	keywords: [
 		'multi-screen testing',
@@ -62,7 +62,9 @@ export const softwareSchema = (
 	],
 	operatingSystem: OPERATING_SYSTEMS,
 	url: homeUrl,
-	downloadUrl: release?.installer?.url ?? LATEST_RELEASE_URL,
+	downloadUrl: release
+		? new URL('download/', homeUrl).href
+		: LATEST_RELEASE_URL,
 	...(release
 		? {
 				softwareVersion: release.version,

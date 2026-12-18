@@ -89,7 +89,7 @@ const pathBreaks = {
 	},
 }
 
-const details = `ad3-vyu is a Windows desktop app (Windows 10 and 11). It is not a web service, an Android app or a library. It uses the adb server that is already running on the PC (127.0.0.1:5037), the same one Android Studio uses, and mirrors screens with scrcpy-server 5.0.1. It does not change device settings unless the user asks for it.
+const details = `ad3-vyu is a desktop app for Windows 10 and 11, macOS (Apple silicon and Intel) and Linux (x64 and ARM64). It is not a web service, an Android app or a library. It uses the adb server that is already running on the PC (127.0.0.1:5037), the same one Android Studio uses, and mirrors screens with scrcpy-server 5.0.1. It does not change device settings unless the user asks for it.
 
 Every documentation page is also available as Markdown at the same address with \`.md\` instead of the trailing slash:
 
@@ -137,7 +137,7 @@ export default defineConfig({
 		starlight({
 			title: 'ad3-vyu',
 			description:
-				'ad3-vyu is a free, open-source and lightweight Windows app, built with Rust, for developers and QA testers who test on many screens at once: Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators, plus web apps in desktop browsers. Every device gets a live, clickable mirror with its second screen, logcat, files and a terminal, and the same window runs Maestro flows and Playwright tests. It is friendly to AI agents.',
+				'ad3-vyu is a free, open-source and lightweight desktop app for Windows, macOS and Linux, built with Rust, for developers and QA testers who test on many screens at once: Android phones, tablets, point-of-sale (POS) terminals, kiosks, rugged handhelds and emulators, plus web apps in desktop browsers. Every device gets a live, clickable mirror with its second screen, logcat, files and a terminal, and the same window runs Maestro flows and Playwright tests. It is friendly to AI agents.',
 			logo: {
 				dark: './src/assets/brand/lockup-on-dark.svg',
 				light: './src/assets/brand/lockup-on-light.svg',
@@ -214,7 +214,7 @@ export default defineConfig({
 				starlightLlmsTxt({
 					projectName: 'ad3-vyu',
 					description:
-						'ad3-vyu is a free, open-source (Apache-2.0) and lightweight Windows desktop app, built with Rust and Tauri 2, for testing on many screens at once. It works with any Android device that adb reaches over USB or Wi-Fi, such as phones, tablets, point-of-sale (POS) terminals and their customer displays, kitchen displays, kiosks, signage players, rugged handhelds and emulators, and it tests web apps in desktop browsers. It is for app developers and QA testers, and it is friendly to AI agents: a clickable live mirror of each device and its second screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
+						'ad3-vyu is a free, open-source (Apache-2.0) and lightweight desktop app for Windows, macOS and Linux, built with Rust and Tauri 2, for testing on many screens at once. It works with any Android device that adb reaches over USB or Wi-Fi, such as phones, tablets, point-of-sale (POS) terminals and their customer displays, kitchen displays, kiosks, signage players, rugged handhelds and emulators, and it tests web apps in desktop browsers. It is for app developers and QA testers, and it is friendly to AI agents: a clickable live mirror of each device and its second screen, filtered logcat, files, apps, emulators and device-linked terminals, plus Maestro flow runs on devices and Playwright test runs in desktop browsers.',
 					details,
 					optionalLinks: [
 						{

@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"description": "Website and documentation for ad3-vyu, multi-screen testing for Android devices and web apps on Windows.",
+	"description": "Website and documentation for ad3-vyu, multi-screen testing for Android devices and web apps on Windows, macOS and Linux.",
 	"license": "Apache-2.0",
 	"packageManager": "pnpm@10.12.1",
 	"engines": {
