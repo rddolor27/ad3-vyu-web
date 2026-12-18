@@ -10,12 +10,11 @@ const escapeHtml = (text: string): string =>
 		.replaceAll('>', '&gt;')
 
 const { value } = Astro.props
-// value separates folders with "/": Astro reads \b, \n, \r and \t in quoted attributes as escapes.
-// The path wraps only after a backslash, never at the hyphen in "ad3-vyu".
+// The path wraps only after a slash, never at the hyphen in "ad3-vyu".
 const html = value
 	.split('/')
 	.map((segment) => (segment ? `<span>${escapeHtml(segment)}</span>` : ''))
-	.join('\\<wbr>')
+	.join('/<wbr>')
 ---
 
 <code class='path' set:html={html} />
