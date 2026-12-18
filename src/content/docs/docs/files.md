@@ -1,6 +1,6 @@
 ---
 title: Device files
-description: Browse a device's files in ad3-vyu, open them on the PC, upload, save, create and delete, including the private data of debuggable apps.
+description: Browse a device's files in ad3-vyu, open them on your computer, upload, save, create and delete, including the private data of debuggable apps.
 ---
 
 **Files**, at the top right of a device tab, shows the device's files as a tree with each entry's name, permissions and date.
@@ -14,14 +14,14 @@ description: Browse a device's files in ad3-vyu, open them on the PC, upload, sa
 
 ## Work with files
 
-| Action               | How                                                                                                                                      |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Open on this PC      | Double-click a file or press Enter. It's copied to the PC and opened with its default program. Program files are only copied, never run. |
-| Save As…             | Saves the selection to a folder on the PC (Ctrl+S).                                                                                      |
-| Upload…              | Copies files from the PC into the selected folder. You can also drop files on a folder.                                                  |
-| New Folder, New File | Creates a folder or an empty file in the selected folder.                                                                                |
-| Copy Path            | Copies the full device path (Ctrl+C).                                                                                                    |
-| Delete               | Deletes the selection after you confirm (Del).                                                                                           |
+| Action               | How                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Open                 | Double-click a file or press Enter. It's copied to your computer and opened with its default app. Program files are only copied, never run. |
+| Save As…             | Saves the selection to a folder on your computer (Ctrl+S, ⌘S on macOS).                                                                     |
+| Upload…              | Copies files from your computer into the selected folder. You can also drop files on a folder.                                              |
+| New Folder, New File | Creates a folder or an empty file in the selected folder.                                                                                   |
+| Copy Path            | Copies the full device path (Ctrl+C, ⌘C on macOS).                                                                                          |
+| Delete               | Deletes the selection after you confirm (Del).                                                                                              |
 
 Right-click an entry for the same actions.
 

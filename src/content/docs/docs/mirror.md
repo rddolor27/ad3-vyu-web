@@ -9,8 +9,8 @@ Each device tab opens on **Screen**: a live mirror of the device's main display.
 
 - **Click** to tap, **drag** to swipe, and use the **mouse wheel** to scroll.
 - **Right-click** is Back. **Middle-click** is Home.
-- **Type** while the screen has focus, and the keys go to the device.
-- **Ctrl+V** sends your PC clipboard to the device and pastes it. Text you copy on the device lands on your PC clipboard.
+- **Type** while the screen has focus, and the keys go to the device. [Keyboard and mouse shortcuts](/docs/keyboard-shortcuts/#on-a-devices-screen) lists which modifier keys reach it.
+- **Ctrl+V** (**⌘V** on macOS) sends your computer's clipboard to the device and pastes it. Text you copy on the device lands on your computer's clipboard.
 - **Drop an `.apk` file** on the screen to install it. See [Apps](/docs/apps/).
 
 ## The toolbar

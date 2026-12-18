@@ -15,7 +15,7 @@ description: Read a device's live log in ad3-vyu, filtered by level, tag, text, 
 | `.*`          | Treats the search as a regular expression. If the expression is invalid, the panel says "Filter not applied" and why. |
 | Only my app   | Shows only the lines of the app you chose in the app menu. It's off until you choose an app. See [Apps](/docs/apps/). |
 
-**Ctrl+Shift+L** puts the cursor in the Search box.
+**Ctrl+Shift+L** (**⌘⇧L** on macOS) puts the cursor in the Search box.
 
 ## Pause and Clear
 
