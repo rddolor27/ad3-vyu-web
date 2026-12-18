@@ -241,11 +241,11 @@ kbd {
 	padding: var(--lab-block) var(--lab-pad);
 }
 
-/* Module label: index, name, note and its status light, like the label strip on a front panel. */
+/* Module label: index, name and its status light, like the label strip on a front panel. */
 
 .strip {
 	display: grid;
-	grid-template-columns: 3.25rem auto minmax(0, 1fr) auto;
+	grid-template-columns: 3.25rem minmax(0, 1fr) auto;
 	min-height: 2.5rem;
 	border-bottom: 1px solid var(--lab-line);
 	color: var(--lab-muted);
@@ -277,19 +277,9 @@ kbd {
 	font-weight: 700;
 }
 
-.strip-note {
-	overflow: hidden;
-	white-space: nowrap;
-	text-overflow: ellipsis;
-}
-
 @media (max-width: 640px) {
 	.strip {
 		grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-	}
-
-	.strip-note {
-		display: none;
 	}
 }
 
@@ -566,13 +556,6 @@ kbd {
 	margin: 0;
 }
 
-.tour-legend {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	align-items: center;
-	gap: 0.9rem 1.75rem;
-}
-
 .tour-tabs {
 	display: flex;
 	gap: 0.6rem;
@@ -635,12 +618,6 @@ kbd {
 	box-shadow:
 		0 0 0 1.5px var(--lab-ink),
 		0 0 8px 1px rgb(63 185 80 / 0.7);
-}
-
-.tour-text {
-	max-width: 62ch;
-	color: var(--lab-text);
-	font-size: 1rem;
 }
 
 .tour-frame {
@@ -730,10 +707,6 @@ kbd {
 }
 
 @media (max-width: 760px) {
-	.tour-legend {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
 	.tour-tabs {
 		max-width: 100%;
 		overflow-x: auto;

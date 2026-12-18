@@ -3,7 +3,6 @@ import { type JSX, type KeyboardEvent, useId, useRef, useState } from 'react'
 export interface TourShot {
 	id: string
 	label: string
-	caption: string
 	alt: string
 	src: string
 	srcSet: string
@@ -57,41 +56,30 @@ export const WindowTour = ({ shots, sizes }: WindowTourProps): JSX.Element => {
 
 	return (
 		<figure className='tour'>
-			<figcaption className='tour-legend'>
-				<div
-					className='tour-tabs'
-					role='tablist'
-					aria-label='Views of the ad3-vyu window'
-				>
-					{shots.map((shot, index) => (
-						<button
-							key={shot.id}
-							ref={(el): void => {
-								tabs.current[index] = el
-							}}
-							type='button'
-							role='tab'
-							id={`${baseId}-tab-${shot.id}`}
-							aria-selected={index === active}
-							aria-controls={`${baseId}-panel`}
-							tabIndex={index === active ? 0 : -1}
-							onClick={(): void => setActive(index)}
-							onKeyDown={(event): void => onKeyDown(event, index)}
-						>
-							{shot.label}
-						</button>
-					))}
-				</div>
-				<p
-					className='tour-text'
-					id={`${baseId}-panel`}
-					role='tabpanel'
-					aria-labelledby={`${baseId}-tab-${current?.id ?? ''}`}
-					aria-live='polite'
-				>
-					{current?.caption}
-				</p>
-			</figcaption>
+			<div
+				className='tour-tabs'
+				role='tablist'
+				aria-label='Views of the ad3-vyu window'
+			>
+				{shots.map((shot, index) => (
+					<button
+						key={shot.id}
+						ref={(el): void => {
+							tabs.current[index] = el
+						}}
+						type='button'
+						role='tab'
+						id={`${baseId}-tab-${shot.id}`}
+						aria-selected={index === active}
+						aria-controls={`${baseId}-panel`}
+						tabIndex={index === active ? 0 : -1}
+						onClick={(): void => setActive(index)}
+						onKeyDown={(event): void => onKeyDown(event, index)}
+					>
+						{shot.label}
+					</button>
+				))}
+			</div>
 			<div className='tour-frame'>
 				<div className='tour-titlebar' aria-hidden='true'>
 					<svg viewBox='0 0 512 512' width='16' height='16'>
@@ -138,6 +126,9 @@ export const WindowTour = ({ shots, sizes }: WindowTourProps): JSX.Element => {
 				</div>
 				<div
 					className='tour-screen'
+					id={`${baseId}-panel`}
+					role='tabpanel'
+					aria-labelledby={`${baseId}-tab-${current?.id ?? ''}`}
 					style={{
 						aspectRatio: `${current?.width ?? 16} / ${current?.height ?? 10}`,
 					}}

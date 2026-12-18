@@ -2,16 +2,14 @@
 interface Props {
 	index: string
 	name: string
-	note?: string
 }
 
-const { index, name, note } = Astro.props
+const { index, name } = Astro.props
 ---
 
 <div class='strip' aria-hidden='true'>
 	<span class='strip-index'>{index}</span>
 	<span class='strip-name'>{name}</span>
-	<span class='strip-note'>{note}</span>
 	<span class='strip-leds'>
 		<slot>
 			<span class='led'></span>

@@ -42,17 +42,11 @@ const jsonLd = [
 >
 	<div class='module' data-hue='green'>
 		<div class='wrap frame'>
-			<Strip
-				index='00'
-				name='Download'
-				note={versionLabel ? `ad3-vyu ${versionLabel}` : 'ad3-vyu'}
-			/>
+			<Strip index='00' name='Download' />
 			<div class='pad page-head'>
 				<h1>Download ad3-vyu</h1>
 				<p class='lede'>
-					Free for Windows 10 and 11,{' '}
-					<span class='nowrap'>64-bit</span>. Open source under the
-					Apache License 2.0.
+					For Windows 10 and 11, <span class='nowrap'>64-bit</span>.
 				</p>
 			</div>
 
@@ -74,8 +68,8 @@ const jsonLd = [
 							</p>
 							{release.prerelease && (
 								<p>
-									ad3-vyu is still being tested, so expect
-									rough edges. Report problems in the{' '}
+									Pre-releases can have rough edges. Report
+									problems in the{' '}
 									<a href={`${REPO_URL}/issues`}>
 										GitHub issues
 									</a>
@@ -120,9 +114,7 @@ const jsonLd = [
 								attached
 							</p>
 							<p>
-								The release notes on GitHub list what it
-								includes. Installers are attached to each
-								release as{' '}
+								Installers are attached to each release as{' '}
 								<FilePath value='ad3-vyu_<version>_x64-setup.exe' />
 								.
 							</p>
@@ -189,9 +181,9 @@ const jsonLd = [
 						<li data-hue='green'>
 							<h3>Connect a device</h3>
 							<p>
-								Turn on USB debugging on the device, plug it in
-								and accept the debugging prompt. It opens as a
-								tab. Emulators start from the Emulators panel.
+								Turn on USB debugging, plug the device in and
+								accept the debugging prompt. It opens as a tab.
+								Emulators start from the Emulators panel.
 							</p>
 						</li>
 					</ol>
@@ -202,11 +194,7 @@ const jsonLd = [
 
 	<div class='module' data-hue='blue'>
 		<div class='wrap frame ruled'>
-			<Strip
-				index='01'
-				name='Notes'
-				note='Checksums, tests, files, source'
-			/>
+			<Strip index='01' name='Notes' />
 			<div class='pad notes'>
 				<section aria-labelledby='verify'>
 					<h2 id='verify'>Check the download</h2>
@@ -264,10 +252,8 @@ const jsonLd = [
 						</li>
 					</ul>
 					<p>
-						To uninstall, use Installed apps in Windows Settings
-						(Apps &amp; features on Windows 10). What ad3-vyu saved
-						in <FilePath value='Downloads/ad3-vyu' /> is left for
-						you to keep or delete.
+						Uninstalling ad3-vyu leaves{' '}
+						<FilePath value='Downloads/ad3-vyu' /> in place.
 					</p>
 				</section>
 
@@ -293,7 +279,7 @@ pnpm tauri build</code></pre>
 						<a href={withBase('download.json')}>download.json</a>{' '}
 						has the latest version, the installer's address, size
 						and <span class='nowrap'>SHA-256</span>, and the
-						requirements, as JSON.{' '}
+						requirements.{' '}
 						<a href={withBase('agents/')}>The agents page</a> covers
 						the rest.
 					</p>

@@ -39,7 +39,6 @@ const spec = [
 	{ label: 'Runs on', value: 'Windows 10 and 11' },
 	{ label: 'Built with', value: 'Rust and Tauri' },
 	{ label: 'License', value: 'Apache-2.0' },
-	{ label: 'Price', value: 'Free' },
 ]
 
 const TOUR_SIZES = '(min-width: 1320px) 1140px, calc(100vw - 80px)'
@@ -69,24 +68,18 @@ const shots = await Promise.all([
 	tourShot(board, {
 		id: 'board',
 		label: 'All devices',
-		caption:
-			'All devices puts every screen on one board. Drag, resize or hide the tiles, record the whole board as one MP4, or run the same flows on every device.',
 		alt: 'The ad3-vyu window on the All devices tab: a Pixel Tablet emulator showing Settings and a POS emulator showing its home screen, side by side.',
 		hotspot: { left: 0.6, width: 8 },
 	}),
 	tourShot(device, {
 		id: 'device',
 		label: 'Device tab',
-		caption:
-			"Each device has its own tab: the live screen with its toolbar, and the device's logcat, terminal and tests underneath.",
 		alt: "The ad3-vyu window on a POS emulator's tab: the live screen with its toolbar above, and the logcat panel below.",
 		hotspot: { left: 28.9, width: 14.5 },
 	}),
 	tourShot(web, {
 		id: 'web',
 		label: 'Web tests',
-		caption:
-			'The Web tab runs a Playwright project in Chromium, Chrome and Edge, one run per browser, each with its report and files.',
 		alt: 'The ad3-vyu Web tests tab: three passed runs of a demo shop project in Edge, Chrome and Chromium, with the browser and spec file choices on the left.',
 		hotspot: { left: 9.1, width: 4.6 },
 	}),
@@ -111,11 +104,7 @@ const jsonLd = [
 >
 	<section class='module hero' data-hue='blue' aria-labelledby='hero-title'>
 		<div class='wrap frame'>
-			<Strip
-				index='00'
-				name='ad3-vyu'
-				note='Android testing on Windows, over USB or Wi-Fi'
-			>
+			<Strip index='00' name='ad3-vyu'>
 				<span class='led' data-hue='red' style='--i: 0'></span>
 				<span class='led' data-hue='amber' style='--i: 1'></span>
 				<span class='led' data-hue='green' style='--i: 2'></span>
@@ -132,12 +121,11 @@ const jsonLd = [
 				</h1>
 				<div class='hero-side' data-enter style='--d: 1'>
 					<p class='lede'>
-						A lightweight, agent-friendly Windows app, built with
-						Rust, for Android and POS developers who need several
+						For Android and POS developers who work with several
 						screens at once. Every device gets its own tab: a live
 						screen you can click, its customer display and its
-						logcat. Maestro flows and Playwright web tests run in
-						the same window.
+						logcat. Maestro flows and Playwright tests run in the
+						same window.
 					</p>
 					<div class='actions'>
 						<a class='button primary' href={downloadHref}>
@@ -171,22 +159,17 @@ const jsonLd = [
 
 	<section class='module' data-hue='red' aria-labelledby='drive'>
 		<div class='wrap frame ruled'>
-			<Strip
-				index='01'
-				name='Mirror'
-				note='Live, clickable, with the customer screen'
-			/>
+			<Strip index='01' name='Mirror' />
 			<div class='pad pillar-copy'>
 				<div>
 					<h2 id='drive'>
 						<DotTitle text='Drive each device from your desk' />
 					</h2>
 					<p>
-						The mirror is live and clickable: tap, type and scroll
-						as you would on the device. Back, Home, Recent apps,
-						power, volume and rotation sit in the toolbar, and a
-						second display, such as a POS terminal's customer
-						screen, shows next to the main one, view-only.
+						Click to tap, drag to swipe, and type straight into the
+						app. The toolbar has Back, Home, Recent apps, power,
+						volume and rotation, and a customer screen shows next to
+						the main one, view-only.
 					</p>
 				</div>
 				<ul class='ticks'>
@@ -230,11 +213,7 @@ const jsonLd = [
 
 	<section class='module' data-hue='amber' aria-labelledby='debug'>
 		<div class='wrap frame ruled'>
-			<Strip
-				index='02'
-				name='Logcat'
-				note='Logs, files, apps and terminals'
-			/>
+			<Strip index='02' name='Logcat' />
 			<div class='pad pillar-copy'>
 				<div>
 					<h2 id='debug'>
@@ -242,16 +221,14 @@ const jsonLd = [
 					</h2>
 					<p>
 						Logcat streams into each device's tab, filtered by
-						level, tag, text or regex, or by the app you pick. Pause
-						freezes the list while you read; Clear empties it and
-						leaves the device's own log alone.
+						level, tag, text, regex or the app you pick. Clear
+						empties the list and leaves the device's own log alone.
 					</p>
 				</div>
 				<ul class='ticks'>
 					<li>
-						<strong>Files</strong>: browse the device, upload,
-						download, make folders and delete, including the data of
-						debuggable apps.
+						<strong>Files</strong>: browse, upload, download and
+						delete, including the data of debuggable apps.
 					</li>
 					<li>
 						<strong>Apps</strong>: drop an APK on the screen to
@@ -286,22 +263,17 @@ const jsonLd = [
 
 	<section class='module' data-hue='green' aria-labelledby='test'>
 		<div class='wrap frame ruled'>
-			<Strip
-				index='03'
-				name='Tests'
-				note='Maestro flows and Playwright runs'
-			/>
+			<Strip index='03' name='Tests' />
 			<div class='pillar-side'>
 				<div class='pad pillar-text'>
 					<h2 id='test'>
 						<DotTitle text='Run the same tests on every device and browser' />
 					</h2>
 					<p>
-						Point a device's Tests panel at a folder of Maestro
-						flows and run all of them or the ones you check, or run
-						them on several devices at once from All devices. The
-						Web tab runs a Playwright project in desktop browsers,
-						one run per browser.
+						Run a folder of Maestro flows from a device's Tests
+						panel, or on several devices at once from All devices.
+						The Web tab runs a Playwright project in each browser
+						you pick.
 					</p>
 					<ul class='ticks'>
 						<li>
@@ -344,19 +316,11 @@ const jsonLd = [
 
 	<section class='module' data-hue='blue' aria-labelledby='more'>
 		<div class='wrap frame ruled'>
-			<Strip
-				index='04'
-				name='Toolbox'
-				note='Emulators, Wi-Fi, shortcuts'
-			/>
+			<Strip index='04' name='Toolbox' />
 			<div class='pad band-head'>
 				<h2 id='more'>
 					<DotTitle text='Also in the window' />
 				</h2>
-				<p>
-					The rest of what you would open Android Studio, a terminal
-					and a file manager for.
-				</p>
 			</div>
 			<ul class='features'>
 				<li>
@@ -366,10 +330,9 @@ const jsonLd = [
 					</div>
 					<h3>Emulators, without their windows</h3>
 					<p>
-						Create phone, tablet and POS terminal emulators,
-						optionally with a customer screen as a second display.
-						Quick boot, cold boot, wipe, stop or delete them; they
-						open as tabs like devices.
+						Create phone, tablet and POS terminal emulators, with an
+						optional customer screen. They open as tabs, like
+						devices.
 					</p>
 				</li>
 				<li>
@@ -380,8 +343,7 @@ const jsonLd = [
 					<h3>System images</h3>
 					<p>
 						Download, update and remove the Android system images
-						your emulators run on, after you accept each image's
-						license.
+						your emulators run on.
 					</p>
 				</li>
 				<li>
@@ -392,8 +354,8 @@ const jsonLd = [
 					<h3>Wi-Fi</h3>
 					<p>
 						Pair with a code, connect by address, or switch a USB
-						device to Wi-Fi. Devices you connected come back on
-						their own when they show up on the network.
+						device to Wi-Fi. Devices you've connected reconnect when
+						they're back on the network.
 					</p>
 				</li>
 				<li>
@@ -441,13 +403,11 @@ const jsonLd = [
 
 	<section class='module' data-hue='blue' aria-labelledby='how'>
 		<div class='wrap frame ruled'>
-			<Strip index='05' name='Connection' note='127.0.0.1:5037' />
+			<Strip index='05' name='Connection' />
 			<div class='pad band-head'>
 				<h2 id='how'>Works with the adb you already run</h2>
 				<p>
-					No drivers or background service of its own: ad3-vyu talks
-					to the adb server Android Studio uses, through the SDK's own
-					adb.
+					ad3-vyu installs no drivers and runs no background service.
 				</p>
 			</div>
 			<ol class='chain'>
@@ -456,10 +416,7 @@ const jsonLd = [
 						<span class='led' aria-hidden='true'></span>
 						<h3>ad3-vyu</h3>
 					</div>
-					<p>
-						On your PC: mirrors, logcat, files, terminals and test
-						runs. No account and no telemetry.
-					</p>
+					<p>On your PC, with no account and no telemetry.</p>
 					<Icon name='arrow' class='chain-arrow' />
 				</li>
 				<li data-hue='amber'>
@@ -469,8 +426,8 @@ const jsonLd = [
 					</div>
 					<p>
 						<code>127.0.0.1:5037</code>, shared with Android Studio.
-						If nothing is listening, ad3-vyu starts it with the
-						SDK's adb. It never stops or restarts the server.
+						If it isn't running, ad3-vyu starts it with the SDK's
+						adb. It never stops or restarts it.
 					</p>
 					<Icon name='arrow' class='chain-arrow' />
 				</li>
@@ -487,8 +444,7 @@ const jsonLd = [
 			</ol>
 			<p class='pad chain-note'>
 				Maestro and Playwright are your own installs. ad3-vyu starts
-				them, shows their output live, and keeps every run in{' '}
-				<FilePath value='Downloads/ad3-vyu/runs' />.
+				them and shows their output live.
 			</p>
 		</div>
 	</section>
@@ -499,29 +455,23 @@ const jsonLd = [
 		aria-label='Requirements and questions'
 	>
 		<div class='wrap frame ruled'>
-			<Strip
-				index='06'
-				name='Requirements'
-				note='Windows 10 and 11, 64-bit'
-			/>
+			<Strip index='06' name='Requirements' />
 			<div class='split'>
 				<div class='pad'>
 					<h2 id='needs'>What you need</h2>
 					<ul class='ticks'>
 						<li>
 							<strong>Windows 10 or 11</strong>,{' '}
-							<span class='nowrap'>64-bit</span>. The WebView2
-							Runtime comes with Windows 11; on Windows 10 the
-							installer adds it if it's missing.
+							<span class='nowrap'>64-bit</span>. The installer
+							adds the WebView2 Runtime if it's missing.
 						</li>
 						<li>
 							<strong>Android SDK platform-tools</strong>, which
-							Android Studio installs. ad3-vyu uses the SDK's adb
-							and never ships its own.
+							come with Android Studio.
 						</li>
 						<li>
 							<strong>An Android device</strong> with USB
-							debugging on, or an Android emulator.
+							debugging on, or an emulator.
 						</li>
 						<li>
 							<strong>For tests</strong>: the Maestro CLI and Java
@@ -540,61 +490,30 @@ const jsonLd = [
 							<dt>Is ad3-vyu free?</dt>
 							<dd>
 								Yes. It's open source under the Apache License
-								2.0, with no account to create.
+								2.0.
 							</dd>
 						</div>
 						<div>
 							<dt>Does it replace Android Studio?</dt>
 							<dd>
 								For day-to-day testing it replaces Running
-								Devices and Logcat. You still need the SDK
-								platform-tools, and Android Studio to build and
-								debug your code.
-							</dd>
-						</div>
-						<div>
-							<dt>Is it good for POS development?</dt>
-							<dd>
-								Yes. It mirrors a POS terminal's main and
-								customer screens side by side, and can create
-								POS emulators with a second display. See{' '}
-								<a href={withBase('docs/customer-screen/')}>
-									Customer screens
-								</a>
-								.
-							</dd>
-						</div>
-						<div>
-							<dt>Can I see several Android screens at once?</dt>
-							<dd>
-								Yes.{' '}
-								<a href={withBase('docs/all-devices/')}>
-									All devices
-								</a>{' '}
-								shows every connected device and emulator live
-								on one board.
+								Devices and Logcat. You still build and debug
+								your code in Android Studio.
 							</dd>
 						</div>
 						<div>
 							<dt>Can I use it with AI agents?</dt>
 							<dd>
-								Yes, side by side. You watch the device live
-								while an agent works on it through adb, in a
-								terminal already pointed at that device. Agents
-								can't control ad3-vyu itself yet. See{' '}
+								Yes. You watch the device live while an agent
+								works on it through adb, in a terminal already
+								pointed at that device. Agents can't control
+								ad3-vyu itself yet. See{' '}
 								<a href={withBase('agents/')}>For AI agents</a>.
 							</dd>
 						</div>
 						<div>
-							<dt>Can Android Studio stay open?</dt>
-							<dd>
-								Yes. Both use the same adb server, and ad3-vyu
-								never restarts it.
-							</dd>
-						</div>
-						<div>
 							<dt>Does it run on macOS or Linux?</dt>
-							<dd>Not today. ad3-vyu is a Windows app.</dd>
+							<dd>Not today. It runs on Windows 10 and 11.</dd>
 						</div>
 						<div>
 							<dt>Does it send my data anywhere?</dt>
@@ -618,7 +537,7 @@ const jsonLd = [
 		aria-labelledby='closing-title'
 	>
 		<div class='wrap frame ruled'>
-			<Strip index='07' name='Download' note='Free and open source' />
+			<Strip index='07' name='Download' />
 			<div class='pad closing-grid'>
 				<BrandMark class='closing-mark' />
 				<div>
